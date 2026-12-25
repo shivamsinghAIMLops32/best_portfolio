@@ -1,0 +1,142 @@
+@import "tailwindcss";
+
+@custom-variant dark (&:where(.dark, .dark *));
+
+:root {
+  --bg: #F5F3EE;
+  --surface: #ECE9E1;
+  --surface-strong: #E2DED3;
+  --border: #D6D2C8;
+  --border-strong: #B8B2A4;
+  --ink: #111111;
+  --ink-muted: #57534E;
+  --accent: #E04F16;
+  --accent-soft: rgba(224, 79, 22, 0.09);
+  --blueprint-line: rgba(224, 79, 22, 0.55);
+  --blueprint-bg: rgba(224, 79, 22, 0.025);
+  color-scheme: light;
+}
+
+html.dark {
+  --bg: #111214;
+  --surface: #181A1E;
+  --surface-strong: #202328;
+  --border: #2A2D33;
+  --border-strong: #3E434D;
+  --ink: #ECEAE4;
+  --ink-muted: #9A968E;
+  --accent: #E04F16;
+  --accent-soft: rgba(224, 79, 22, 0.14);
+  --blueprint-line: rgba(224, 79, 22, 0.65);
+  --blueprint-bg: rgba(224, 79, 22, 0.045);
+  color-scheme: dark;
+}
+
+@theme inline {
+  --color-bg: var(--bg);
+  --color-surface: var(--surface);
+  --color-surface-strong: var(--surface-strong);
+  --color-border: var(--border);
+  --color-border-strong: var(--border-strong);
+  --color-ink: var(--ink);
+  --color-ink-muted: var(--ink-muted);
+  --color-accent: var(--accent);
+  --color-accent-soft: var(--accent-soft);
+
+  --font-display: var(--font-newsreader), Georgia, "Times New Roman", serif;
+  --font-sans: var(--font-inter), ui-sans-serif, system-ui, -apple-system, sans-serif;
+  --font-mono: var(--font-jetbrains-mono), ui-monospace, SFMono-Regular, Menlo, monospace;
+}
+
+@layer base {
+  html {
+    background-color: var(--bg);
+    color: var(--ink);
+    font-family: var(--font-sans);
+    scroll-behavior: smooth;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    html {
+      scroll-behavior: auto;
+    }
+  }
+
+  body {
+    background-color: var(--bg);
+    color: var(--ink);
+    overflow-x: clip;
+    min-height: 100svh;
+    transition: background-color 180ms ease, color 180ms ease;
+  }
+
+  ::selection {
+    background-color: var(--accent);
+    color: #F5F3EE;
+  }
+
+  *:focus-visible {
+    outline: 2px solid var(--accent);
+    outline-offset: 2px;
+  }
+
+  /* Keep blueprint-tagged regions capable of hosting corner coordinate tags with zero layout shift */
+  :where([data-blueprint]:not(.sticky):not(.fixed):not(.absolute)) {
+    position: relative;
+  }
+
+  /* Precision scrollbars for code blocks and horizontal schematic wrappers */
+  pre,
+  .overflow-x-auto {
+    scrollbar-width: thin;
+    scrollbar-color: var(--border-strong) transparent;
+  }
+}
+
+/* Blueprint / X-Ray mode (toggled globally via `X` key) */
+html.blueprint-active [data-blueprint] {
+  outline: 1px dashed var(--blueprint-line);
+  outline-offset: -1px;
+  background-image: linear-gradient(var(--blueprint-bg), var(--blueprint-bg));
+}
+
+html.blueprint-active [data-blueprint]::before {
+  content: attr(data-blueprint);
+  position: absolute;
+  top: 0;
+  left: 0;
+  z-index: 35;
+  pointer-events: none;
+  padding: 2px 5px;
+  font-family: var(--font-mono);
+  font-size: 9px;
+  line-height: 1;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--accent);
+  background-color: var(--bg);
+  border-right: 1px dashed var(--blueprint-line);
+  border-bottom: 1px dashed var(--blueprint-line);
+  white-space: nowrap;
+}
+
+/* Tabular figure utility for indices, measurements, and dates */
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+/* Restrained editorial hairline underline for prose links */
+.monograph-link {
+  text-decoration-line: underline;
+  text-decoration-color: var(--border-strong);
+  text-underline-offset: 3px;
+  text-decoration-thickness: 1px;
+  transition: color 140ms ease, text-decoration-color 140ms ease;
+}
+
+.monograph-link:hover {
+  color: var(--accent);
+  text-decoration-color: var(--accent);
+}
