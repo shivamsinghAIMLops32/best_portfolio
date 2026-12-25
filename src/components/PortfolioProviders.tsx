@@ -160,10 +160,8 @@ export function PortfolioProviders({
       }
       if (announce) {
         showToast(
-          next === "brief" ? "Lens: 30s Brief" : "Lens: Deep Dive",
-          next === "brief"
-            ? "Executive summary & condensed ledger"
-            : "Full schematics & margin annotations"
+          next === "brief" ? "30s Brief" : "Deep Dive",
+          next === "brief" ? "Short summary view" : "Full notes & diagrams"
         );
       }
     },
@@ -181,10 +179,8 @@ export function PortfolioProviders({
         }
         if (announce) {
           showToast(
-            next === "brief" ? "Lens: 30s Brief" : "Lens: Deep Dive",
-            next === "brief"
-              ? "Executive summary & condensed ledger"
-              : "Full schematics & margin annotations"
+            next === "brief" ? "30s Brief" : "Deep Dive",
+            next === "brief" ? "Short summary view" : "Full notes & diagrams"
           );
         }
         return next;
@@ -203,8 +199,8 @@ export function PortfolioProviders({
       const next = !prev;
       applyBlueprintClass(next);
       showToast(
-        next ? "X-Ray Blueprint: On" : "X-Ray Blueprint: Off",
-        next ? "Showing grid & component bounds" : "Overlay hidden"
+        next ? "Grid overlay on" : "Grid overlay off",
+        next ? "Press X to hide" : undefined
       );
       return next;
     });
@@ -222,7 +218,7 @@ export function PortfolioProviders({
     async (overrideEmail?: string): Promise<boolean> => {
       const target = (overrideEmail ?? email)?.trim();
       if (!target) {
-        showToast("No email configured");
+        showToast("No email set");
         return false;
       }
 

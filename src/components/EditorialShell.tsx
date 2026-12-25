@@ -186,13 +186,13 @@ export function EditorialShell({
               })}
             </div>
 
-            {/* X-Ray Blueprint Toggle */}
+            {/* Grid Overlay Toggle */}
             <button
               type="button"
               onClick={toggleBlueprint}
               aria-pressed={blueprint}
-              aria-label="Toggle X-Ray Blueprint overlay (X)"
-              title="Toggle Blueprint X-Ray (X)"
+              aria-label="Toggle grid overlay (X)"
+              title="Grid overlay (X)"
               className={`inline-flex h-8 w-8 items-center justify-center border font-mono text-[11px] font-medium transition-colors cursor-pointer ${
                 blueprint
                   ? "border-[var(--accent)] bg-[var(--accent-soft)] text-[var(--accent)]"
@@ -305,7 +305,7 @@ export function EditorialShell({
             <button
               type="button"
               onClick={dismissToast}
-              aria-label="Dismiss notification"
+              aria-label="Dismiss"
               className="font-mono text-[11px] leading-none text-[var(--ink-muted)] hover:text-[var(--ink)] cursor-pointer"
             >
               ×

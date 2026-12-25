@@ -24,18 +24,18 @@ export function LedgerSection() {
     <SectionRule
       id="ledger"
       index="01"
-      title="Index & Ledger"
+      title="Background"
       subtitle={
         isDeep
-          ? "Academic background, peer-reviewed publication, hackathon recognition, and grouped engineering competencies—drawn directly from Resume_Dec2026.pdf."
-          : "Education, publication, hackathon record, and core technical domains."
+          ? "Education, published research, hackathon recognition, and the stack I build with day to day."
+          : "Education, publication, awards, and core skills."
       }
       dataSection="ledger"
       dataBlueprint="ledger"
       layout="split"
     >
       <div className="space-y-10 sm:space-y-12">
-        {/* Experience (only rendered if populated in portfolio.ts) */}
+        {/* Experience (rendered when populated) */}
         {experience.length > 0 ? (
           <div>
             <div className="mb-3 flex items-baseline justify-between border-b border-[var(--border-strong)] pb-2">
@@ -43,7 +43,7 @@ export function LedgerSection() {
                 Experience
               </h3>
               <span className="font-mono text-[10px] text-[var(--ink-muted)] tabular-nums">
-                {String(experience.length).padStart(2, "0")} Entries
+                {String(experience.length).padStart(2, "0")}
               </span>
             </div>
 
@@ -94,7 +94,7 @@ export function LedgerSection() {
               Education
             </h3>
             <span className="font-mono text-[10px] text-[var(--ink-muted)] tabular-nums">
-              {String(education.length).padStart(2, "0")} Entry
+              {String(education.length).padStart(2, "0")}
             </span>
           </div>
 
@@ -130,14 +130,14 @@ export function LedgerSection() {
           </div>
         </div>
 
-        {/* Publications & Achievements */}
+        {/* Publications & Awards */}
         <div>
           <div className="mb-1 flex items-baseline justify-between border-b border-[var(--border-strong)] pb-2">
             <h3 className="font-mono text-[11px] font-medium uppercase tracking-[0.12em] text-[var(--ink)]">
-              Publications &amp; Recognition
+              Publications &amp; Awards
             </h3>
             <span className="font-mono text-[10px] text-[var(--ink-muted)] tabular-nums">
-              {String(achievements.length).padStart(2, "0")} Entries
+              {String(achievements.length).padStart(2, "0")}
             </span>
           </div>
 
@@ -187,14 +187,14 @@ export function LedgerSection() {
           </div>
         </div>
 
-        {/* Technical Taxonomy (NO bars, NO marquees, NO percentages) */}
+        {/* Skills */}
         <div>
           <div className="mb-1 flex items-baseline justify-between border-b border-[var(--border-strong)] pb-2">
             <h3 className="font-mono text-[11px] font-medium uppercase tracking-[0.12em] text-[var(--ink)]">
-              Technical Index
+              Skills
             </h3>
             <span className="font-mono text-[10px] text-[var(--ink-muted)] tabular-nums">
-              {String(skills.length).padStart(2, "0")} Domains
+              {String(skills.length).padStart(2, "0")} Groups
             </span>
           </div>
 

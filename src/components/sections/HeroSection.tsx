@@ -38,8 +38,8 @@ export function HeroSection() {
           <div className="space-y-3">
             <div className="flex items-center gap-2.5">
               <span className="h-1.5 w-1.5 bg-[var(--accent)]" aria-hidden="true" />
-              <span className="font-mono text-[10.5px] uppercase tracking-[0.12em] text-[var(--ink-muted)] tabular-nums">
-                {siteMeta.edition}
+              <span className="font-mono text-[10.5px] uppercase tracking-[0.12em] text-[var(--ink-muted)]">
+                {profile.location}
               </span>
             </div>
             <p className="font-mono text-[11px] leading-relaxed text-[var(--ink-muted)]">
@@ -47,8 +47,6 @@ export function HeroSection() {
               <span className="text-[var(--ink)] tabular-nums">
                 {siteMeta.updatedAt}
               </span>
-              <br />
-              {profile.location}
             </p>
           </div>
 
@@ -62,7 +60,7 @@ export function HeroSection() {
                   {stat.label}
                 </dt>
                 <dd className="mt-0.5 text-left lg:mt-0 lg:text-right">
-                  <span className="font-mono text-[13px] font-medium text-[var(--ink)] tabular-nums">
+                  <span className="font-mono text-[12.5px] font-medium text-[var(--ink)] tabular-nums">
                     {stat.value}
                   </span>
                   {stat.note ? (
@@ -76,13 +74,9 @@ export function HeroSection() {
           </dl>
         </div>
 
-        {/* Primary Monograph Column (6 cols) */}
+        {/* Primary Intro Column (6 cols) */}
         <div className="lg:col-span-6 flex flex-col justify-between gap-8 min-w-0">
           <div className="space-y-5">
-            <p className="font-mono text-[11px] uppercase tracking-[0.14em] text-[var(--accent)]">
-              00 — Monograph
-            </p>
-
             <h1
               id="hero-heading"
               className="font-display text-[clamp(2.75rem,6vw,4.75rem)] font-normal leading-[1.02] tracking-[-0.025em] text-[var(--ink)]"
@@ -147,7 +141,7 @@ export function HeroSection() {
                 >
                   <path d="M8 2.5v8M4.5 7.5 8 11l3.5-3.5M2.5 13.5h11" />
                 </svg>
-                <span>Resume PDF</span>
+                <span>Download Resume</span>
               </a>
 
               <a
@@ -208,7 +202,7 @@ export function HeroSection() {
                     <path d="M11 5V2.5H2.5V11H5" />
                   </svg>
                 )}
-                <span>{copied ? "Copied Email" : "Copy Email"}</span>
+                <span>{copied ? "Email Copied" : "Copy Email"}</span>
               </button>
             </div>
 
@@ -220,7 +214,7 @@ export function HeroSection() {
                 className="inline-flex items-center gap-1.5 text-[var(--ink-muted)] hover:text-[var(--accent)] transition-colors cursor-pointer"
               >
                 <span>
-                  Reading:{" "}
+                  View:{" "}
                   <strong className="font-medium text-[var(--ink)]">
                     {lens === "brief" ? "30s Brief" : "Deep Dive"}
                   </strong>
@@ -236,38 +230,62 @@ export function HeroSection() {
           </div>
         </div>
 
-        {/* Right Tufte Margin Column (3 cols) */}
+        {/* Right Side Notes & Quick Jump (3 cols) */}
         <div className="lg:col-span-3 flex flex-col justify-between gap-6">
-          <MarginRail>
-            {heroNotes.map((note) => (
-              <MarginNote
-                key={note.id}
-                id={note.id}
-                index={note.index}
-                label={note.title}
-              >
-                <p>{note.body}</p>
-              </MarginNote>
-            ))}
-          </MarginRail>
+          {heroNotes.length > 0 ? (
+            <MarginRail>
+              {heroNotes.map((note) => (
+                <MarginNote
+                  key={note.id}
+                  id={note.id}
+                  index={note.index}
+                  label={note.title}
+                >
+                  <p>{note.body}</p>
+                  {note.href ? (
+                    <a
+                      href={note.href}
+                      target={note.href.startsWith("http") ? "_blank" : undefined}
+                      rel={note.href.startsWith("http") ? "noopener noreferrer" : undefined}
+                      className="monograph-link mt-1.5 inline-flex items-center gap-1 font-mono text-[10.5px] uppercase tracking-[0.06em] text-[var(--ink)]"
+                    >
+                      <span>Open</span>
+                      <span aria-hidden="true" className="text-[var(--accent)]">
+                        ↗
+                      </span>
+                    </a>
+                  ) : null}
+                </MarginNote>
+              ))}
+            </MarginRail>
+          ) : (
+            <div className="hidden lg:block" aria-hidden="true" />
+          )}
 
           <div className="hidden lg:block border-t border-[var(--border)] pt-4 space-y-2">
             <p className="font-mono text-[10px] uppercase tracking-[0.12em] text-[var(--ink-muted)]">
-              Quick Navigation
+              Jump To
             </p>
             <div className="flex flex-col gap-1.5 font-mono text-[11px]">
               <a
                 href="#projects"
                 className="monograph-link inline-flex items-center justify-between text-[var(--ink)]"
               >
-                <span>Inspect Featured Dossiers</span>
+                <span>Featured Projects</span>
                 <span className="text-[var(--accent)]">→</span>
               </a>
               <a
                 href="#ledger"
                 className="monograph-link inline-flex items-center justify-between text-[var(--ink-muted)] hover:text-[var(--ink)]"
               >
-                <span>Read Background Ledger</span>
+                <span>Education &amp; Skills</span>
+                <span>↓</span>
+              </a>
+              <a
+                href="#contact"
+                className="monograph-link inline-flex items-center justify-between text-[var(--ink-muted)] hover:text-[var(--ink)]"
+              >
+                <span>Get in Touch</span>
                 <span>↓</span>
               </a>
             </div>

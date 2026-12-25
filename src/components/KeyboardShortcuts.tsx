@@ -157,37 +157,37 @@ export function KeyboardShortcuts() {
   const entries: ShortcutEntry[] = [
     {
       keys: ["J", "K"],
-      label: "Section navigation",
-      detail: "Jump smoothly to the next or previous monograph section.",
+      label: "Next / prev section",
+      detail: "Scroll between page sections.",
     },
     {
       keys: ["B"],
-      label: "Toggle reading lens",
-      detail: "Switch between 30s Brief summary and Deep Dive documentation.",
+      label: "Toggle reading view",
+      detail: "Switch between 30s Brief and Deep Dive.",
       status: lens === "brief" ? "30s Brief" : "Deep Dive",
     },
     {
       keys: ["X"],
-      label: "X-Ray Blueprint",
-      detail: "Overlay grid columns, viewport readout, and component bounds.",
-      status: blueprint ? "Active" : "Off",
+      label: "Toggle grid overlay",
+      detail: "Show layout columns, viewport size, and section bounds.",
+      status: blueprint ? "On" : "Off",
     },
     {
       keys: ["C"],
-      label: "Copy email address",
+      label: "Copy email",
       detail: email
-        ? `Copies ${email} to the clipboard.`
-        : "Copies contact email to the clipboard.",
+        ? `Copies ${email} to clipboard.`
+        : "Copies contact email to clipboard.",
     },
     {
       keys: ["?"],
-      label: "Shortcut sheet",
-      detail: "Open or close this keyboard index.",
+      label: "Show shortcuts",
+      detail: "Open or close this list.",
     },
     {
       keys: ["Esc"],
-      label: "Dismiss",
-      detail: "Close active modal dialogs.",
+      label: "Close",
+      detail: "Dismiss the open dialog.",
     },
   ];
 
@@ -218,13 +218,13 @@ export function KeyboardShortcuts() {
             <div className="flex items-center justify-between border-b border-[var(--border)] px-5 py-3.5">
               <div className="space-y-0.5">
                 <p className="font-mono text-[10px] uppercase tracking-[0.12em] text-[var(--accent)]">
-                  Keyboard Index
+                  Shortcuts
                 </p>
                 <h2
                   id="shortcuts-title"
                   className="font-display text-xl font-normal text-[var(--ink)]"
                 >
-                  Navigation &amp; Controls
+                  Keyboard Navigation
                 </h2>
               </div>
               <button
@@ -278,7 +278,7 @@ export function KeyboardShortcuts() {
             </div>
 
             <div className="border-t border-[var(--border)] bg-[var(--surface)] px-5 py-2.5 font-mono text-[10px] text-[var(--ink-muted)]">
-              Single-key shortcuts pause automatically while typing inside form inputs.
+              Shortcuts are ignored while typing in form fields.
             </div>
           </motion.div>
         </motion.div>

@@ -94,22 +94,22 @@ export function BlueprintOverlay() {
             <div className="flex items-center gap-2 border-b border-[var(--border)] pb-1 mb-1.5">
               <span className="inline-block h-1.5 w-1.5 bg-[var(--accent)]" />
               <span className="uppercase tracking-[0.12em] text-[var(--accent)] font-medium">
-                X-Ray Blueprint
+                Grid
               </span>
             </div>
-            <div className="grid grid-cols-2 gap-x-4 gap-y-1 text-[10px]">
-              <span className="text-[var(--ink-muted)] uppercase">Viewport</span>
+            <div className="grid grid-cols-[auto_auto] gap-x-4 gap-y-1 text-[10px]">
+              <span className="text-[var(--ink-muted)]">Viewport</span>
               <span className="text-right">
                 {viewport.width} × {viewport.height} px
               </span>
-              <span className="text-[var(--ink-muted)] uppercase">Breakpt</span>
-              <span className="text-right text-[var(--accent)]">
-                {viewport.breakpoint}
+              <span className="text-[var(--ink-muted)]">Layout</span>
+              <span className="text-right">
+                <span className="text-[var(--accent)]">{viewport.breakpoint}</span>
+                {" · "}
+                {viewport.columns} cols
               </span>
-              <span className="text-[var(--ink-muted)] uppercase">Columns</span>
-              <span className="text-right">{viewport.columns}-col grid</span>
-              <span className="text-[var(--ink-muted)] uppercase">State</span>
-              <span className="text-right uppercase">
+              <span className="text-[var(--ink-muted)]">View</span>
+              <span className="text-right">
                 {lens} · {theme}
               </span>
             </div>

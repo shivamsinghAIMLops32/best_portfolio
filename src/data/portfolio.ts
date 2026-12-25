@@ -81,7 +81,6 @@ export interface SocialLink {
 export interface SiteMeta {
   title: string;
   description: string;
-  edition: string;
   updatedAt: string;
   copyright: string;
 }
@@ -153,7 +152,6 @@ export interface FeaturedProject {
   stack: string[];
   repoUrl: string;
   liveUrl?: string;
-  sourceNote?: string;
   marginNotes: MarginNote[];
   diagram: ArchitectureDiagramSpec;
 }
@@ -177,26 +175,12 @@ export interface WorkshopProject {
   year: string;
   repoUrl: string;
   liveUrl?: string;
-  note?: string;
-}
-
-export interface SkippedRepoGroup {
-  reason: string;
-  examples: string[];
-}
-
-export interface CurationNotes {
-  totalPublicRepos: number;
-  inspectedAt: string;
-  skipped: SkippedRepoGroup[];
-  resumeGaps: string[];
 }
 
 export const siteMeta: SiteMeta = {
-  title: "Shivam Singh — Full-Stack & AI Application Engineer",
+  title: "Shivam Singh — Full-Stack & AI Engineer",
   description:
-    "Technical monograph documenting Go, TypeScript, and AI systems built by Shivam Singh: hybrid vector/OCR memory vaults, local-first API tooling, multi-agent diagramming, and media pipelines.",
-  edition: "Monograph Ed. 2026.12",
+    "Full-Stack and AI Application Engineer building Go and TypeScript backend services, desktop developer tools, and retrieval-backed AI systems.",
   updatedAt: "Dec 2026",
   copyright: "Shivam Singh",
 };
@@ -210,14 +194,14 @@ export const profile: Profile = {
   githubUrl: "https://github.com/shivamsinghAIMLops32",
   resumeUrl: "/Resume_Dec2026.pdf",
   briefSummary:
-    "Engineer building Go and TypeScript backend services, desktop developer tools, and retrieval-grounded AI systems.",
+    "I build backend services, desktop developer tools, and AI applications in Go and TypeScript. Most of my work sits around HTTP/WebSocket transport, Postgres and Redis workers, and document retrieval.",
   deepSummary:
-    "Full-Stack and AI Application Engineer working across Golang, TypeScript, PostgreSQL, Redis, and object storage. Recent builds pair explicit network/protocol instrumentation and queue-backed workers with embeddings, pgvector retrieval, OCR pipelines, and multi-stage LLM orchestration.",
+    "I'm a Full-Stack and AI Application Engineer based in Noida, India. I build Go and TypeScript services backed by PostgreSQL, Redis, and S3-compatible object storage, adding OCR pipelines, embeddings, and LLM orchestration where they solve a concrete problem. Away from web services, I spend time writing smaller TCP servers, storage prototypes, and CLI tools in Rust and Go.",
   stats: [
-    { label: "Location", value: "Noida, IN", note: "IST (UTC+05:30)" },
-    { label: "Degree", value: "B.Tech AI/ML", note: "GNIOT · 2021–2025" },
-    { label: "Public Repos", value: "114", note: "Audited Dec 2026" },
-    { label: "Featured Systems", value: "04", note: "Interactive schematics" },
+    { label: "Location", value: "Noida, India", note: "IST (UTC+05:30)" },
+    { label: "Focus", value: "Go · TS · AI", note: "Backend & applied ML" },
+    { label: "Education", value: "B.Tech AI & ML", note: "GNIOT, 2025" },
+    { label: "Published", value: "Vol. 13, 2025", note: "Journal of Technology" },
   ],
   socialLinks: [
     {
@@ -327,8 +311,6 @@ export const skills: SkillGroup[] = [
   },
 ];
 
-// Resume_Dec2026.pdf lists no formal industry employment history.
-// Kept intentionally empty rather than fabricating roles.
 export const experience: ExperienceItem[] = [];
 
 export const education: EducationItem[] = [
@@ -349,7 +331,8 @@ export const achievements: AchievementItem[] = [
     title: "Anonymity and Confidentiality in Website using Machine Learning",
     venue: "Journal of Technology (UGC-CARE Approved, Vol. 13)",
     date: "Apr 2025",
-    summary: "Published research paper on web anonymity and confidentiality analysis using machine learning.",
+    summary:
+      "Published research paper on analyzing web anonymity and confidentiality with machine learning.",
     type: "publication",
   },
   {
@@ -358,32 +341,27 @@ export const achievements: AchievementItem[] = [
     title: "1st Place — Smart India Hackathon (College Level)",
     venue: "Greater Noida Institute of Technology",
     date: "2024",
-    summary: "Awarded first place at the college level for building an AI-driven web solution.",
+    summary:
+      "Won first place at the college level with an AI-driven web application.",
     type: "hackathon",
   },
 ];
 
 export const marginNotes: MarginNote[] = [
   {
-    id: "mn-source-policy",
-    index: "N.01",
+    id: "note-side-systems",
+    index: "1",
     anchor: "hero",
-    title: "Evidence Policy",
-    body: "Every project link, file path, API route, and snippet in this monograph maps directly to Resume_Dec2026.pdf and inspected public GitHub repositories.",
+    title: "More builds",
+    body: "Smaller Rust and Go TCP, storage, and CLI builds live in the More Work section below.",
+    href: "#workshop",
   },
   {
-    id: "mn-systems-breadth",
-    index: "N.02",
+    id: "note-workshop",
+    index: "2",
     anchor: "workshop",
-    title: "Additional Languages",
-    body: "While the resume centers on Go and TypeScript, the public GitHub profile also includes standalone Rust and C systems exercises.",
-  },
-  {
-    id: "mn-resume-alignment",
-    index: "N.03",
-    anchor: "featured",
-    title: "Repo Alignment",
-    body: "Two resume entries differ from their public repository implementations (HLS pipeline language and pairing queue data structure). Each discrepancy is noted beside its entry.",
+    title: "Why these",
+    body: "Focused repos where I built one protocol, data structure, or workflow end-to-end without framework boilerplate.",
   },
 ];
 
@@ -393,19 +371,19 @@ export const featuredProjects: FeaturedProject[] = [
     index: "01",
     title: "Personal OS (Remember This)",
     repoName: "peronal-os",
-    tagline: "Self-hosted memory vault with hybrid lexical/vector search, OCR, and Gemini RAG",
+    tagline: "Self-hosted memory vault with hybrid vector/keyword search, OCR, and Gemini RAG",
     year: "2026",
-    status: "Public Repo · Go + React",
+    status: "Go + React",
     briefSummary:
-      "Private memory platform combining Go (Chi, pgx), PostgreSQL pgvector, Redis/Asynq jobs, MinIO S3, and a Python Tesseract OCR service.",
+      "Private personal memory app built with Go (Chi, pgx), PostgreSQL pgvector, Redis/Asynq workers, MinIO S3, and a Python Tesseract OCR service.",
     deepSummary:
-      "Built as a self-hostable personal memory vault for policies, receipts, notes, and deadlines. Document uploads are stored in MinIO S3, queued over Redis/Asynq for asynchronous extraction by a FastAPI Tesseract OCR container, embedded via Gemini text-embedding-004, and queried through hybrid PostgreSQL tsvector + pgvector Reciprocal Rank Fusion (RRF). Includes scheduled reminders routed through Mailpit SMTP and extractive fallback when GEMINI_API_KEY is omitted.",
+      "A self-hostable vault for documents, policies, receipts, notes, and upcoming deadlines. Uploads go to MinIO S3 and trigger async OCR through Redis/Asynq and a FastAPI Tesseract container. Extracted text gets embedded with Gemini text-embedding-004, so queries combine PostgreSQL tsvector prefix matching with pgvector similarity using Reciprocal Rank Fusion (RRF). It also schedules email reminders through Mailpit SMTP and drops into an extractive fallback when no Gemini key is configured.",
     problem:
-      "Personal records scatter across PDFs, screenshots, and notes where keyword search misses paraphrases and pure vector search misses exact identifiers like policy numbers or invoice IDs.",
+      "Important personal records end up split across PDFs, screenshots, and loose notes. Plain keyword search misses paraphrases, while pure vector search misses exact strings like policy numbers and dates.",
     architectureNarrative:
-      "A Go 1.22+ Chi API owns JWT auth, memory CRUD, hybrid search, and RAG orchestration over a pgx PostgreSQL 16 pool. Binary uploads land in MinIO S3 while Redis/Asynq decouples OCR extraction (Python FastAPI + Tesseract on port 8884) and reminder SMTP dispatch (Mailpit on port 1025) from HTTP request latency.",
+      "The Go 1.22+ Chi API owns auth, memory CRUD, hybrid search, and RAG responses over a pgx pool connected to PostgreSQL 16. MinIO S3 keeps binary files out of Postgres rows, and Redis/Asynq pushes slow OCR extraction (FastAPI + Tesseract on port 8884) and SMTP reminder delivery (Mailpit on port 1025) off the request path.",
     hardestEdgeCase:
-      "Keeping search and question answering usable across both exact tokens (policy IDs, dates) and natural-language queries—and degrading cleanly via extractive fallback when Gemini credentials are unset or unavailable.",
+      "Making search behave well for both exact identifiers (invoice IDs, expiry dates) and conversational questions, while returning matching document excerpts directly when no Gemini key is set.",
     stack: [
       "Go 1.22+",
       "Chi",
@@ -420,28 +398,26 @@ export const featuredProjects: FeaturedProject[] = [
       "Docker Compose",
     ],
     repoUrl: "https://github.com/shivamsinghAIMLops32/peronal-os",
-    sourceNote:
-      "Repository slug is spelled peronal-os on GitHub. Grounded in its 118-file repository tree (including Go unit tests across auth, search, OCR, embedding, memory, attachment, reminder, and assistant packages) and README configuration.",
     marginNotes: [
       {
         id: "pos-mn-1",
-        index: "01.a",
+        index: "1",
         anchor: "personal-os",
         title: "Hybrid RRF",
-        body: "Fuses PostgreSQL tsvector prefix search with pgvector cosine ranking via Reciprocal Rank Fusion.",
+        body: "Combines PostgreSQL tsvector prefix matches with pgvector ranking using Reciprocal Rank Fusion.",
       },
       {
         id: "pos-mn-2",
-        index: "01.b",
+        index: "2",
         anchor: "personal-os",
-        title: "Extractive Fallback",
-        body: "README notes an extractive fallback path when GEMINI_API_KEY is omitted in local setups.",
+        title: "Local fallback",
+        body: "Falls back to extractive answers when GEMINI_API_KEY isn't set, so local setups stay usable.",
       },
     ],
     diagram: {
       id: "diagram-personal-os",
-      title: "Fig. 01 — Personal OS Retrieval & Async OCR Topology",
-      subtitle: "8 components · 9 orthogonal links · 3 traceable flows",
+      title: "Personal OS — Retrieval & OCR Architecture",
+      subtitle: "8 components · 9 links · 3 flows",
       viewBox: { width: 920, height: 472 },
       nodes: [
         {
@@ -453,10 +429,10 @@ export const featuredProjects: FeaturedProject[] = [
           y: 56,
           width: 168,
           height: 64,
-          role: "Provides the memory capture composer, command palette (Ctrl+K), assistant launcher (Ctrl+J), attachment upload zone, and reminder views via TanStack Query.",
-          tradeOff: "Ships as a separate Vite SPA served behind Nginx instead of SSR, simplifying API isolation and Docker builds at the cost of no server-rendered initial HTML.",
+          role: "Memory composer, command palette (Ctrl+K), assistant modal (Ctrl+J), upload zone, and reminder views backed by TanStack Query.",
+          tradeOff: "Ships as a Vite SPA behind Nginx instead of SSR. That keeps API isolation and Docker builds simple, with no server-rendered initial HTML.",
           snippet: {
-            filename: "README.md (repo layout)",
+            filename: "apps/web layout",
             language: "text",
             code: `apps/web/src/
   components/  # assistant, attachments, layout, reminders, search
@@ -473,10 +449,10 @@ export const featuredProjects: FeaturedProject[] = [
           y: 56,
           width: 180,
           height: 64,
-          role: "Handles JWT authentication, memory CRUD, attachment orchestration, hybrid lexical/vector RRF search, reminder scheduling, and grounded assistant responses.",
-          tradeOff: "Consolidates all domain handlers into one modular Go binary (internal/* packages) rather than microservices, trading independent per-endpoint scaling for straightforward deployment and shared pgx pooling.",
+          role: "Owns JWT auth, memory CRUD, attachment orchestration, hybrid lexical/vector RRF search, reminders, and cited assistant replies.",
+          tradeOff: "One modular Go binary with internal packages instead of separate microservices. Easier to deploy and share one pgx pool, though endpoints scale together.",
           snippet: {
-            filename: "README.md (repo layout)",
+            filename: "apps/api layout",
             language: "text",
             code: `apps/api/internal/
   assistant/   # Context-aware AI assistant (Gemini)
@@ -495,10 +471,10 @@ export const featuredProjects: FeaturedProject[] = [
           y: 56,
           width: 184,
           height: 64,
-          role: "Generates text-embedding-004 vectors for memory indexing and synthesizes multi-turn grounded answers with source citations from retrieved vault records.",
-          tradeOff: "Delegates embeddings and generation to a hosted API for model quality and zero local GPU requirement, mitigated by an extractive fallback when GEMINI_API_KEY is omitted.",
+          role: "Produces text-embedding-004 vectors on ingest and writes multi-turn answers citing matched vault records.",
+          tradeOff: "Uses a hosted API instead of running local weights so there's no GPU requirement. Local setups fall back to extractive answers when the key is omitted.",
           snippet: {
-            filename: "README.md (.env config)",
+            filename: ".env.example",
             language: "ini",
             code: `# Gemini AI (Optional - Extractive fallback enabled when omitted)
 GEMINI_API_KEY=your-gemini-api-key-here`,
@@ -513,10 +489,10 @@ GEMINI_API_KEY=your-gemini-api-key-here`,
           y: 208,
           width: 168,
           height: 64,
-          role: "Stores raw uploaded PDFs, JPGs, and PNGs in an S3-compatible attachments bucket, keeping large binary blobs out of PostgreSQL rows.",
-          tradeOff: "Adds a stateful object-store container to Docker Compose instead of writing files to local disk, preserving S3 API parity for production migration.",
+          role: "Stores raw PDFs, JPGs, and PNGs in an S3-compatible bucket so binary blobs stay out of PostgreSQL.",
+          tradeOff: "Runs an extra container in Docker Compose instead of writing to local disk, keeping S3 API parity if moved to cloud storage later.",
           snippet: {
-            filename: "README.md (.env config)",
+            filename: ".env.example",
             language: "ini",
             code: `MINIO_ENDPOINT=minio:9000
 MINIO_PUBLIC_URL=http://localhost:9000
@@ -534,10 +510,10 @@ MINIO_BUCKET=attachments`,
           y: 208,
           width: 180,
           height: 64,
-          role: "Single system of record storing users, memories, attachment extracted text, reminders, full-text tsvector indexes, and pgvector embeddings.",
-          tradeOff: "Keeps relational records, lexical search, and vector similarity inside one PostgreSQL instance instead of running a separate vector DB, avoiding cross-store sync lag at personal-vault scale.",
+          role: "Stores users, memories, extracted OCR text, reminders, full-text tsvector indexes, and pgvector embeddings.",
+          tradeOff: "Keeps relational rows, keyword search, and vectors in one Postgres instance. Avoids dual-write sync issues at personal-vault scale.",
           snippet: {
-            filename: "README.md (.env config)",
+            filename: ".env.example",
             language: "ini",
             code: `DB_HOST=postgres
 DB_PORT=5432
@@ -556,10 +532,10 @@ DB_SSLMODE=disable`,
           y: 208,
           width: 184,
           height: 64,
-          role: "Buffers asynchronous background jobs for document OCR extraction and scheduled reminder dispatch outside the synchronous HTTP request path.",
-          tradeOff: "Introduces Redis as an additional broker rather than in-process goroutines so queued jobs survive API restarts and stay decoupled from slow OCR execution.",
+          role: "Queues background OCR extraction jobs and scheduled reminder emails outside HTTP request handling.",
+          tradeOff: "Adds Redis instead of bare in-process goroutines so queued jobs survive API restarts and slow OCR runs don't pile up on the server.",
           snippet: {
-            filename: "README.md (.env config)",
+            filename: ".env.example",
             language: "ini",
             code: `# Redis & Background Workers
 REDIS_ADDR=redis:6379`,
@@ -574,10 +550,10 @@ REDIS_ADDR=redis:6379`,
           y: 350,
           width: 180,
           height: 64,
-          role: "Captures outbound reminder emails via SMTP for policy renewals, bills, and scheduled vault deadlines during local and staging runs.",
-          tradeOff: "Uses a local SMTP sink (Mailpit) in the default compose stack rather than coupling development builds to an external transactional mail provider.",
+          role: "Captures outbound SMTP reminder alerts for renewals, bills, and deadlines in local and staging environments.",
+          tradeOff: "Defaults to a local SMTP sink in Docker Compose so testing reminder delivery never depends on an external mail vendor.",
           snippet: {
-            filename: "README.md (.env config)",
+            filename: ".env.example",
             language: "ini",
             code: `# Mail / Notifications (Mailpit)
 SMTP_HOST=mailpit
@@ -594,10 +570,10 @@ SMTP_FROM=no-reply@rememberthis.local`,
           y: 350,
           width: 184,
           height: 64,
-          role: "Isolated Python FastAPI microservice executing Tesseract OCR against uploaded PDFs and scanned images, returning extracted text for indexing.",
-          tradeOff: "Isolates native Tesseract binaries in a Python container over HTTP instead of using CGO bindings inside Go, keeping Go builds static and crash-isolated.",
+          role: "Python FastAPI container running Tesseract OCR on uploaded PDFs and images, returning extracted text for indexing.",
+          tradeOff: "Runs Tesseract over HTTP in its own container instead of CGO bindings in Go, keeping Go builds static and crashes isolated.",
           snippet: {
-            filename: "README.md (.env config)",
+            filename: ".env.example",
             language: "ini",
             code: `# Tesseract OCR Service
 OCR_SERVICE_URL=http://tesseract:8884`,
@@ -721,22 +697,22 @@ OCR_SERVICE_URL=http://tesseract:8884`,
       flows: [
         {
           id: "pos-flow-ocr",
-          label: "Document Upload → OCR",
-          summary: "Uploads hit MinIO S3 first, then Asynq triggers the FastAPI Tesseract worker to extract text into PostgreSQL.",
+          label: "Upload → OCR",
+          summary: "Files land in MinIO S3, then Asynq runs the FastAPI Tesseract worker and writes extracted text to Postgres.",
           nodeIds: ["web-client", "go-api", "minio", "redis-queue", "tesseract", "postgres"],
           edgeIds: ["pos-e-web-api", "pos-e-api-minio", "pos-e-api-redis", "pos-e-redis-ocr", "pos-e-ocr-minio", "pos-e-ocr-pg"],
         },
         {
           id: "pos-flow-rag",
-          label: "Hybrid RRF Search & RAG",
-          summary: "Queries combine PostgreSQL tsvector prefix search and pgvector similarity via RRF, then ground Gemini responses.",
+          label: "Hybrid Search & RAG",
+          summary: "Queries fuse Postgres tsvector prefix matching with pgvector similarity via RRF before sending context to Gemini.",
           nodeIds: ["web-client", "go-api", "postgres", "gemini-api"],
           edgeIds: ["pos-e-web-api", "pos-e-api-pg", "pos-e-api-gemini"],
         },
         {
           id: "pos-flow-reminder",
-          label: "Reminder Dispatch",
-          summary: "Scheduled memory alerts enqueue onto Redis/Asynq and deliver outbound SMTP messages to Mailpit.",
+          label: "Reminders",
+          summary: "Due alerts queue on Redis/Asynq and deliver SMTP emails to Mailpit.",
           nodeIds: ["go-api", "redis-queue", "mailpit"],
           edgeIds: ["pos-e-api-redis", "pos-e-redis-mail"],
         },
@@ -750,17 +726,17 @@ OCR_SERVICE_URL=http://tesseract:8884`,
     repoName: "httply",
     tagline: "Local-first API workbench with Go socket timing, WebSocket inspection, and Tauri v2 sidecar",
     year: "2026",
-    status: "Public Repo · Go + Tauri v2",
+    status: "Go + Tauri v2",
     briefSummary:
-      "Desktop and web API workbench pairing a React/CodeMirror 6 UI with a Go Chi execution engine bundled as a Tauri v2 sidecar.",
+      "API client pairing a React and CodeMirror 6 frontend with a Go Chi execution engine shipped as a Tauri v2 desktop sidecar.",
     deepSummary:
-      "Engineered to inspect real HTTP and WebSocket traffic without mandatory cloud sync or accounts. A Go 1.22+ Chi engine wraps custom http.Transport hooks to record DNS, TCP, TLS handshake, TTFB, download timings, redirect chains, and TLS certificates alongside a dynamic mock server. The frontend embeds CodeMirror 6 for JSON bodies and Postman-compatible JS scripting (pm.test, pm.expect, pm.environment.set) and packages the Go binary as a Tauri v2 sidecar.",
+      "Built for fast local API debugging without forced accounts or cloud sync. The Go 1.22+ backend hooks into http.Transport to report DNS, TCP, TLS handshake, TTFB, download timings, redirect hops, and peer TLS certificates, plus a built-in mock route engine. On the frontend, CodeMirror 6 handles JSON bodies and Postman-style JS scripts (pm.test, pm.expect, pm.environment.set), and Tauri v2 wraps the Go binary as a local sidecar.",
     problem:
-      "Browser-based API clients cannot expose socket-level DNS/TCP/TLS timing, inspect raw peer certificates, or bypass CORS cleanly—while heavyweight Electron tools require cloud accounts and high memory footprints.",
+      "Browser-based API clients can't see socket-level DNS/TCP/TLS timings, inspect peer certificates, or dodge CORS cleanly. On the other hand, Electron tools come with heavy memory use and account walls.",
     architectureNarrative:
-      "A Bun monorepo coordinates the Vite + React workbench (apps/web), the Go execution and mock engine (apps/api), the Rust Tauri v2 desktop wrapper (apps/desktop) managing the Go binary via tauri-plugin-shell, and a Next.js landing app (apps/www). Request/response bodies are capped at 10MB via io.LimitReader and bound to localhost by default.",
+      "A Bun monorepo coordinates the Vite + React UI (apps/web), the Go HTTP and mock engine (apps/api), the Rust Tauri v2 desktop wrapper (apps/desktop) running the Go binary through tauri-plugin-shell, and a Next.js landing site (apps/www). Bodies are capped at 10MB via io.LimitReader and the engine binds to localhost by default.",
     hardestEdgeCase:
-      "Preventing unbounded response bodies from exhausting local memory while accurately capturing per-hop 3xx redirect timings and TLS metadata through custom Go http.Transport hooks.",
+      "Stopping large responses from chewing through local memory while recording accurate per-hop timings and TLS certificate details across 3xx redirect chains.",
     stack: [
       "Go 1.22+",
       "Chi v5",
@@ -775,28 +751,26 @@ OCR_SERVICE_URL=http://tesseract:8884`,
       "Nginx / Docker",
     ],
     repoUrl: "https://github.com/shivamsinghAIMLops32/httply",
-    sourceNote:
-      "Grounded in its 152-file monorepo tree (Go executor/mock tests, integration harness, and 6 TypeScript service unit test suites) plus README specifications.",
     marginNotes: [
       {
         id: "htp-mn-1",
-        index: "02.a",
+        index: "1",
         anchor: "httply",
-        title: "Sidecar Model",
-        body: "Tauri v2 launches the compiled Go binary locally, avoiding Node/Electron bundling overhead.",
+        title: "Sidecar setup",
+        body: "Tauri v2 manages the compiled Go executable locally instead of bundling a Node/Electron runtime.",
       },
       {
         id: "htp-mn-2",
-        index: "02.b",
+        index: "2",
         anchor: "httply",
-        title: "10MB Cap",
-        body: "README security model caps request and response bodies at 10MB using io.LimitReader.",
+        title: "10MB cap",
+        body: "Caps request and response bodies at 10MB with io.LimitReader.",
       },
     ],
     diagram: {
       id: "diagram-httply",
-      title: "Fig. 02 — Httply Desktop Sidecar & Execution Topology",
-      subtitle: "9 components · 10 orthogonal links · 3 traceable flows",
+      title: "Httply — Desktop Sidecar & Execution Flow",
+      subtitle: "9 components · 10 links · 3 flows",
       viewBox: { width: 920, height: 472 },
       nodes: [
         {
@@ -808,10 +782,10 @@ OCR_SERVICE_URL=http://tesseract:8884`,
           y: 58,
           width: 176,
           height: 64,
-          role: "Packages the web workbench as a native Windows/macOS binary and spawns the compiled Go API executable as a managed local sidecar process.",
-          tradeOff: "Requires building platform-specific Go sidecar binaries alongside Rust compilation, in exchange for far smaller footprint than Electron and full local socket access.",
+          role: "Packages the UI for Windows/macOS and spawns the compiled Go API binary as a managed sidecar process.",
+          tradeOff: "Means compiling platform-specific Go sidecar binaries alongside Rust, which pays off in much lower memory usage than Electron and direct local socket access.",
           snippet: {
-            filename: "README.md (sidecar build)",
+            filename: "sidecar build",
             language: "bash",
             code: `cd apps/api
 go build -o ../desktop/src-tauri/binaries/api-sidecar-x86_64-pc-windows-msvc.exe ./cmd/server
@@ -828,10 +802,10 @@ bunx tauri dev`,
           y: 58,
           width: 196,
           height: 64,
-          role: "Hosts the request builder, key-value editors, CodeMirror 6 editors, collection runner, response timing waterfall, cert viewer, and redirect chain inspector.",
-          tradeOff: "Runs entirely as a client-side SPA with modular Zustand stores instead of relying on a remote workspace database, keeping startup immediate and offline-first.",
+          role: "Request builder, key-value editors, CodeMirror 6 panes, collection runner, timing waterfall, TLS cert view, and redirect chain inspector.",
+          tradeOff: "Runs as a client-side SPA with Zustand stores so startup stays instant and offline-first with no backend workspace DB.",
           snippet: {
-            filename: "apps/web/src (module layout)",
+            filename: "apps/web modules",
             language: "text",
             code: `stores/    # app, collection, environment, history, log, mock, workspace
 services/  # dual-engine-executor, script-sandbox, curl-parser, code-generators`,
@@ -846,8 +820,8 @@ services/  # dual-engine-executor, script-sandbox, curl-parser, code-generators`
           y: 58,
           width: 188,
           height: 64,
-          role: "Executes Postman-compatible pre-request and post-response JavaScript assertions (pm.test, pm.expect, pm.response) and environment variable mutations.",
-          tradeOff: "Evaluates user scripts client-side next to the active Zustand environment store, avoiding backend round-trips while relying on sandbox scoping for isolation.",
+          role: "Runs Postman-style pre-request and post-response JS assertions (pm.test, pm.expect, pm.response) and updates environment variables.",
+          tradeOff: "Executes scripts right next to the browser Zustand store to avoid backend round-trips, relying on sandbox scoping for isolation.",
           snippet: {
             filename: "apps/web/src/services",
             language: "text",
@@ -866,8 +840,8 @@ __tests__/variable-resolver.test.ts`,
           y: 204,
           width: 176,
           height: 64,
-          role: "Stores saved collections, request history, mock route configs, and environment variables locally without requiring user accounts or cloud sync.",
-          tradeOff: "Eliminates hosted auth/sync infrastructure and keeps secrets on the developer machine, trading automatic cross-device sync for explicit import/export.",
+          role: "Keeps collections, request history, mock configs, and environment variables on the user's machine with no accounts required.",
+          tradeOff: "Avoids auth and sync infrastructure and keeps secrets local, using explicit import/export instead of automatic cloud sync.",
           snippet: {
             filename: "apps/web/src/storage",
             language: "text",
@@ -884,13 +858,12 @@ apps/web/src/services/workspace-sync.ts`,
           y: 204,
           width: 196,
           height: 64,
-          role: "Binds localhost by default, routes API execution requests via go-chi/chi/v5, enforces 10MB io.LimitReader caps, and handles multipart/binary streaming.",
-          tradeOff: "Routes outbound developer requests through a local Go proxy instead of browser fetch(), unlocking CORS-free inspection and raw TLS telemetry at the cost of a local process dependency.",
+          role: "Binds to localhost by default, routes execution via Chi v5, caps bodies at 10MB with io.LimitReader, and streams multipart uploads.",
+          tradeOff: "Proxies outbound calls through local Go instead of browser fetch(). Requires a local process, but removes CORS limits and exposes real TLS data.",
           snippet: {
-            filename: "README.md (production routing)",
+            filename: "nginx.prod.conf",
             language: "text",
-            code: `# Production reverse-proxy layout (nginx.prod.conf)
-/api/  -> Go Backend container (:8080)
+            code: `/api/  -> Go Backend container (:8080)
 /ws/   -> Go Backend container (:8080)
 /app/  -> Vite Web App container
 /      -> Next.js Marketing container (:3000)`,
@@ -905,8 +878,8 @@ apps/web/src/services/workspace-sync.ts`,
           y: 204,
           width: 188,
           height: 64,
-          role: "Serves configurable dynamic mock routes (status codes, latency delays, raw JSON bodies) directly inside the Go engine for frontend testing.",
-          tradeOff: "Co-locates mock serving inside apps/api instead of spawning a separate mock server binary, minimizing port coordination during local development.",
+          role: "Serves configurable mock routes with custom status codes, simulated latency, and raw JSON bodies directly from the Go engine.",
+          tradeOff: "Lives inside apps/api rather than as a second binary, cutting down port management during local work.",
           snippet: {
             filename: "apps/api/internal/mock",
             language: "text",
@@ -923,8 +896,8 @@ apps/api/internal/mock/mock_engine_test.go`,
           y: 348,
           width: 196,
           height: 64,
-          role: "Maintains full-duplex ws:// and wss:// connections with an IN/OUT directional frame timeline, byte sizes, JSON formatting, and message composer.",
-          tradeOff: "Streams live frames directly into the inspector view with explicit directional tagging rather than persisting unbounded socket transcripts to disk.",
+          role: "Full-duplex ws:// and wss:// client with IN/OUT frame badges, byte sizes, formatted JSON payloads, and a composer.",
+          tradeOff: "Streams frames straight into the live inspector instead of persisting huge socket logs to disk.",
           snippet: {
             filename: "apps/web/src/components/websocket",
             language: "text",
@@ -940,8 +913,8 @@ apps/api/internal/mock/mock_engine_test.go`,
           y: 348,
           width: 196,
           height: 64,
-          role: "Instruments Go net/http client hooks to measure DNS lookup, TCP connect, TLS handshake, TTFB, content download, 3xx redirect hops, and peer certs.",
-          tradeOff: "Uses Go's standard http.Transport instrumentation instead of libcurl bindings to keep cross-platform builds clean and dependency-free.",
+          role: "Hooks Go net/http transport events to measure DNS lookup, TCP connect, TLS handshake, TTFB, download time, redirects, and peer certs.",
+          tradeOff: "Uses Go's standard http.Transport hooks instead of libcurl bindings to keep cross-platform builds clean and dependency-free.",
           snippet: {
             filename: "apps/api/internal/executor",
             language: "text",
@@ -960,8 +933,8 @@ apps/api/internal/executor/executor_test.go`,
           y: 348,
           width: 188,
           height: 64,
-          role: "Any external or local HTTP/HTTPS/WebSocket server under test, returning status codes, headers, TLS certificates, redirect chains, or duplex frames.",
-          tradeOff: "Requests originate from the user's machine/sidecar rather than cloud relay nodes, enabling localhost and private-VPC endpoint testing.",
+          role: "Any external or localhost HTTP/HTTPS/WebSocket server returning responses, headers, TLS certificates, redirects, or duplex frames.",
+          tradeOff: "Sends requests straight from the developer's machine instead of cloud relays, so private VPC and localhost APIs work out of the box.",
           snippet: {
             filename: "tests/testserver",
             language: "text",
@@ -1096,22 +1069,22 @@ tests/integration/harness_test.go`,
       flows: [
         {
           id: "htp-flow-http",
-          label: "HTTP Timing & Assertions",
-          summary: "Pre-request JS resolves env vars, Go executes via instrumented http.Transport, and post-response scripts run pm.test assertions.",
+          label: "HTTP Timing & Tests",
+          summary: "Pre-request JS resolves env vars, Go runs the call through http.Transport hooks, and post-response scripts execute pm.test assertions.",
           nodeIds: ["web-ui", "js-sandbox", "go-engine", "timing-probe", "target-api"],
           edgeIds: ["htp-e-ui-sandbox", "htp-e-ui-go", "htp-e-go-probe", "htp-e-probe-target"],
         },
         {
           id: "htp-flow-ws",
-          label: "Duplex WebSocket Session",
-          summary: "Full-duplex ws:// / wss:// connection streams IN/OUT frames with byte counts and formatted JSON payloads.",
+          label: "WebSocket Session",
+          summary: "Full-duplex ws:// and wss:// connections stream IN/OUT frames with byte sizes and formatted JSON.",
           nodeIds: ["web-ui", "go-engine", "ws-inspector", "target-api"],
           edgeIds: ["htp-e-ui-go", "htp-e-go-ws", "htp-e-ws-target"],
         },
         {
           id: "htp-flow-mock",
-          label: "Local Mock Route",
-          summary: "Requests match dynamic routes inside the Go sidecar mock engine without touching external networks.",
+          label: "Local Mock",
+          summary: "Requests match dynamic routes inside the Go sidecar mock engine with zero external traffic.",
           nodeIds: ["tauri-shell", "web-ui", "go-engine", "mock-engine", "local-store"],
           edgeIds: ["htp-e-tauri-ui", "htp-e-tauri-go", "htp-e-ui-go", "htp-e-go-mock", "htp-e-ui-store"],
         },
@@ -1123,19 +1096,19 @@ tests/integration/harness_test.go`,
     index: "03",
     title: "Architect AI",
     repoName: "architect-ai-workspace",
-    tagline: "Collaborative React Flow canvas with two-stage NVIDIA NIM agent orchestration",
+    tagline: "Collaborative React Flow canvas with two-stage NVIDIA NIM generation",
     year: "2026",
-    status: "Public Repo · Bun + Next.js 15",
+    status: "Bun + Next.js 15",
     briefSummary:
-      "Multi-user architecture design tool pairing a two-stage Llama 3.3 70B + Qwen 2.5 Coder 32B pipeline with live WebSocket canvas sync.",
+      "System design canvas combining a Llama 3.3 70B topology generator, background Qwen 2.5 Coder 32B config writer, and live WebSocket sync.",
     deepSummary:
-      "Turns natural-language system requirements into tier-aware React Flow diagrams (Client → Gateway → Service → Data → External) with ports, scaling hints, API routes, and protocol edges. Built as a monorepo with a Bun/Hono API, Neon PostgreSQL via Drizzle ORM, Better Auth sessions, native WebSockets for live cursor and drag sync, and public read-only share links.",
+      "Describe a distributed system in plain English and get a tier-ordered React Flow diagram (Client → Gateway → Service → Data → External) with ports, scaling hints, API routes, and protocol labels. The monorepo pairs a Next.js 15 frontend with a Bun/Hono API, Neon PostgreSQL via Drizzle ORM, Better Auth sessions, live cursor/drag sync over native WebSockets, and read-only share links.",
     problem:
-      "Generating a readable distributed-system diagram and matching infrastructure starter code in a single LLM call couples layout validity to slow config generation and blocks interactive editing.",
+      "Generating both a clean system diagram and starter Docker/infra config in one LLM call makes users wait on slow code output before they can even inspect or edit the graph.",
     architectureNarrative:
-      "The Bun/Hono backend splits generation into two stages via NVIDIA NIM: Stage 1 (meta/llama-3.3-70b-instruct) streams a structured JSON node/edge graph using current canvas state; Stage 2 (qwen/qwen2.5-coder-32b-instruct) executes asynchronously in the background to synthesize docker-compose.yml and starter config. Native WebSockets fan out live cursor coordinates and node drags across authenticated workspace participants.",
+      "The Bun/Hono backend runs two NVIDIA NIM models in sequence: Llama 3.3 70B streams a structured JSON node/edge graph using the current canvas state, and once that finishes, Qwen 2.5 Coder 32B runs in the background to emit starter docker-compose.yml and infra files. Native WebSockets fan out live cursors and node drags inside authenticated workspaces.",
     hardestEdgeCase:
-      "Keeping automated tier-aware layout deterministic as users drag nodes concurrently over WebSockets while the asynchronous Coder agent consumes the completed graph snapshot.",
+      "Keeping tier-aware auto-layout predictable when collaborators drag nodes over WebSockets while the background Coder agent works off the latest graph snapshot.",
     stack: [
       "Bun",
       "Hono",
@@ -1151,28 +1124,26 @@ tests/integration/harness_test.go`,
       "Qwen 2.5 Coder 32B",
     ],
     repoUrl: "https://github.com/shivamsinghAIMLops32/architect-ai-workspace",
-    sourceNote:
-      "High-complexity original public repository (76 files, May 2026) selected alongside resume projects. Grounded in its repository tree and README orchestration specification.",
     marginNotes: [
       {
         id: "arch-mn-1",
-        index: "03.a",
+        index: "1",
         anchor: "architect-ai",
-        title: "Two-Stage NIM",
-        body: "Separates structured topology generation (Llama 3.3 70B) from background Compose/infra codegen (Qwen 2.5 Coder 32B).",
+        title: "Two models",
+        body: "Splits graph JSON generation (Llama 3.3 70B) from background Compose/config generation (Qwen 2.5 Coder 32B).",
       },
       {
         id: "arch-mn-2",
-        index: "03.b",
+        index: "2",
         anchor: "architect-ai",
-        title: "Tiered Auto-Layout",
-        body: "Orders generated graphs along Client → Gateway → Service → Data → External tiers.",
+        title: "Tiered layout",
+        body: "Places generated nodes into Client → Gateway → Service → Data → External tiers automatically.",
       },
     ],
     diagram: {
       id: "diagram-architect-ai",
-      title: "Fig. 03 — Architect AI Two-Stage Orchestration & Live Sync",
-      subtitle: "8 components · 9 orthogonal links · 3 traceable flows",
+      title: "Architect AI — Two-Stage Pipeline & Live Sync",
+      subtitle: "8 components · 9 links · 3 flows",
       viewBox: { width: 920, height: 468 },
       nodes: [
         {
@@ -1184,10 +1155,10 @@ tests/integration/harness_test.go`,
           y: 78,
           width: 184,
           height: 64,
-          role: "Renders interactive tier-aware architecture diagrams with @xyflow/react custom nodes/edges, node editor drawer, and Zustand project state.",
-          tradeOff: "Uses React Flow with custom tier layout helpers (lib/layout.ts) rather than raw SVG primitives, accelerating pan/zoom/drag ergonomics at the cost of library bundle weight.",
+          role: "Interactive canvas built with @xyflow/react custom nodes and edges, node editor drawer, and Zustand workspace state.",
+          tradeOff: "Uses React Flow plus custom tier layout helpers (lib/layout.ts) instead of hand-rolled SVG dragging. Heavier bundle, much faster pan/zoom/edit UX.",
           snippet: {
-            filename: "nvidia_frontend/src (layout)",
+            filename: "nvidia_frontend layout",
             language: "text",
             code: `components/canvas/
   CanvasEditor.tsx   CustomEdge.tsx   CustomNode.tsx
@@ -1204,10 +1175,10 @@ hooks/useProjectWebSocket.ts`,
           y: 78,
           width: 188,
           height: 64,
-          role: "Exposes authenticated REST routes for projects, canvas persistence, AI generation triggers, and public share token issuance.",
-          tradeOff: "Runs Hono on Bun rather than Node.js/Express for fast cold starts and native TypeScript execution while sharing Drizzle schema types directly.",
+          role: "Authenticated REST API for project CRUD, canvas saves, AI generation triggers, and public share tokens.",
+          tradeOff: "Runs Hono on Bun for fast cold starts, native TS execution, and direct Drizzle schema sharing with the frontend types.",
           snippet: {
-            filename: "nvidia_backend/src (routes)",
+            filename: "nvidia_backend routes",
             language: "text",
             code: `nvidia_backend/src/routes/
   ai.ts   canvas.ts   projects.ts   share.ts   ws.ts`,
@@ -1222,10 +1193,10 @@ hooks/useProjectWebSocket.ts`,
           y: 78,
           width: 188,
           height: 64,
-          role: "Broadcasts real-time cursor movements and node drag events to collaborators joined to the same project canvas room.",
-          tradeOff: "Uses native WebSockets integrated directly in the Bun/Hono server instead of a hosted CRDT relay, keeping deployment self-contained with simpler horizontal scaling limits.",
+          role: "Broadcasts cursor positions and node drag events to collaborators inside the same project room.",
+          tradeOff: "Uses native WebSockets inside the Bun/Hono server instead of a third-party CRDT relay, keeping self-hosting simple.",
           snippet: {
-            filename: "README.md (.env config)",
+            filename: ".env.example",
             language: "ini",
             code: `NEXT_PUBLIC_API_URL=http://localhost:3000/api
 NEXT_PUBLIC_WS_URL=ws://localhost:3000/ws`,
@@ -1240,10 +1211,10 @@ NEXT_PUBLIC_WS_URL=ws://localhost:3000/ws`,
           y: 212,
           width: 184,
           height: 64,
-          role: "Serves unauthenticated, read-only architecture views using tokenized share links generated from an authenticated workspace.",
-          tradeOff: "Grants capability access via share token URLs rather than forcing viewer sign-ups, separating public read routes from write-authenticated canvas mutations.",
+          role: "Unauthenticated read-only view served through tokenized URLs created inside an authenticated project.",
+          tradeOff: "Lets reviewers open diagrams without signing up, separating public read access from write-protected workspace routes.",
           snippet: {
-            filename: "nvidia_frontend/src/app/share",
+            filename: "nvidia_frontend share",
             language: "text",
             code: `nvidia_frontend/src/app/share/[token]/page.tsx
 nvidia_backend/src/routes/share.ts`,
@@ -1258,10 +1229,10 @@ nvidia_backend/src/routes/share.ts`,
           y: 212,
           width: 188,
           height: 64,
-          role: "Coordinates the two-stage pipeline: passes prompt + current canvas state to Stage 1, then triggers Stage 2 asynchronously with the resulting JSON graph.",
-          tradeOff: "Splits planning and config synthesis across two specialized models instead of one monolithic prompt, lowering time-to-canvas at the cost of two inference calls.",
+          role: "Runs the two-stage pipeline: sends prompt and canvas state to Stage 1, then kicks off Stage 2 with the completed JSON graph.",
+          tradeOff: "Makes two targeted model calls instead of one huge prompt. Lower time-to-canvas because users don't wait on config files.",
           snippet: {
-            filename: "nvidia_backend/src/services",
+            filename: "nvidia_backend services",
             language: "text",
             code: `nvidia_backend/src/services/ai-orchestrator.ts
 nvidia_backend/src/lib/nvidia.ts
@@ -1277,10 +1248,10 @@ nvidia_backend/src/config/model.ts`,
           y: 212,
           width: 188,
           height: 64,
-          role: "Persists authenticated users, project metadata, serialized canvas graphs, share tokens, and generated infrastructure artifacts via Drizzle ORM.",
-          tradeOff: "Targets serverless Neon PostgreSQL instead of a local-only DB container so development and hosted deployments share identical SQL schemas.",
+          role: "Stores users, projects, serialized canvas graphs, share tokens, and generated config files with Drizzle ORM.",
+          tradeOff: "Targets Neon serverless Postgres so local and deployed environments run against the same SQL schema.",
           snippet: {
-            filename: "README.md (.env config)",
+            filename: ".env.example",
             language: "ini",
             code: `DATABASE_URL=postgresql://user:password@hostname/db
 NVIDIA_API_KEY=your_nvidia_nim_api_key
@@ -1296,10 +1267,10 @@ BETTER_AUTH_SECRET=generate_a_random_secret_string`,
           y: 356,
           width: 196,
           height: 64,
-          role: "Stage 1 model converting natural-language requirements and existing canvas context into structured JSON nodes (tiers, stacks, ports, routes) and edges.",
-          tradeOff: "Relies on NVIDIA NIM hosted inference (OpenAI SDK wrapper) for 70B-class structured reasoning rather than local quantised weights.",
+          role: "Stage 1 model turning requirements and existing canvas context into structured JSON nodes (tiers, stacks, ports, routes) and edges.",
+          tradeOff: "Uses NVIDIA NIM hosted inference through the OpenAI SDK for 70B-scale structured JSON output.",
           snippet: {
-            filename: "README.md (Stage 1)",
+            filename: "stage-1-architect.txt",
             language: "text",
             code: `Stage 1 (Architect Agent):
   model: meta/llama-3.3-70b-instruct
@@ -1315,10 +1286,10 @@ BETTER_AUTH_SECRET=generate_a_random_secret_string`,
           y: 356,
           width: 196,
           height: 64,
-          role: "Stage 2 background agent consuming the finalized architecture JSON to generate starter configuration files such as docker-compose.yml.",
-          tradeOff: "Runs asynchronously behind graph rendering so code generation latency never blocks the user from inspecting or editing the diagram.",
+          role: "Stage 2 background agent taking the completed graph JSON and generating starter files like docker-compose.yml.",
+          tradeOff: "Runs after the diagram is already rendered so slow codegen never blocks interactive editing.",
           snippet: {
-            filename: "README.md (Stage 2)",
+            filename: "stage-2-coder.txt",
             language: "text",
             code: `Stage 2 (Coder Agent):
   model: qwen/qwen2.5-coder-32b-instruct
@@ -1443,22 +1414,22 @@ BETTER_AUTH_SECRET=generate_a_random_secret_string`,
       flows: [
         {
           id: "arch-flow-ai",
-          label: "Two-Stage AI Generation",
-          summary: "Prompt + existing canvas flow through Llama 3.3 70B for structured topology JSON, then Qwen 2.5 Coder 32B asynchronously writes infra config.",
+          label: "AI Generation",
+          summary: "Prompt and canvas state go to Llama 3.3 70B for topology JSON, then Qwen 2.5 Coder 32B writes starter config asynchronously.",
           nodeIds: ["next-canvas", "hono-api", "orchestrator", "llama-agent", "qwen-agent", "neon-pg"],
           edgeIds: ["arch-e-canvas-api", "arch-e-api-orch", "arch-e-orch-llama", "arch-e-orch-qwen", "arch-e-api-db"],
         },
         {
           id: "arch-flow-collab",
-          label: "Live WebSocket Sync",
-          summary: "Collaborators exchange cursor coordinates and node drags directly through the WebSocket hub with graph persistence.",
+          label: "Live Sync",
+          summary: "Collaborators share cursor movement and node drags through the WebSocket hub with Postgres persistence.",
           nodeIds: ["next-canvas", "ws-hub", "hono-api", "neon-pg"],
           edgeIds: ["arch-e-canvas-ws", "arch-e-api-ws", "arch-e-ws-db"],
         },
         {
           id: "arch-flow-share",
-          label: "Public Share Token",
-          summary: "Read-only /share/[token] viewers fetch persisted graphs from the Hono API without workspace login.",
+          label: "Share Link",
+          summary: "Read-only /share/[token] routes load saved graphs from the Hono API without login.",
           nodeIds: ["share-view", "hono-api", "neon-pg"],
           edgeIds: ["arch-e-share-api", "arch-e-api-db"],
         },
@@ -1472,17 +1443,17 @@ BETTER_AUTH_SECRET=generate_a_random_secret_string`,
     repoName: "hls-ffmpeg",
     tagline: "Queue-backed adaptive bitrate transcoding with presigned R2 uploads and FFmpeg workers",
     year: "2025",
-    status: "Public Repo · Bun + Node Worker",
+    status: "Bun + Node Worker",
     briefSummary:
-      "Decoupled API and worker transcoding system using presigned S3/R2 uploads, BullMQ/Redis job queuing, and multi-bitrate HLS FFmpeg output.",
+      "Decoupled video API and worker pipeline using presigned S3/R2 uploads, BullMQ/Redis queuing, and multi-bitrate FFmpeg HLS output.",
     deepSummary:
-      "Separates video upload orchestration from CPU-heavy transcoding. Clients request a presigned S3/R2 upload URL from the Bun/Hono API, upload raw video directly to object storage, and notify the webhook endpoint to enqueue a BullMQ job on Redis. Scalable Node.js workers pull jobs with configurable WORKER_CONCURRENCY, run Fluent-FFmpeg to produce 1080p/720p/360p HLS playlists plus thumbnails, upload segments back to R2, and report job progress.",
+      "Keeps large video uploads and heavy FFmpeg encoding completely off the web server. Clients fetch a presigned S3/R2 URL from the Bun/Hono API, upload directly to object storage, and hit the webhook route to push a job onto Redis/BullMQ. Separate Node.js workers pull jobs under WORKER_CONCURRENCY, transcode 1080p, 720p, and 360p HLS playlists plus thumbnails via Fluent-FFmpeg, upload outputs back to R2, and update job progress in Postgres.",
     problem:
-      "Routing large MP4 uploads and blocking FFmpeg transcoding through a web API server saturates HTTP workers, causes timeouts, and prevents independent horizontal scaling of media compute.",
+      "Streaming large MP4 uploads and running FFmpeg inline inside an API server ties up HTTP workers, triggers timeouts, and stops you from scaling media compute independently.",
     architectureNarrative:
-      "The public repository splits into api/ (Bun, Hono, BetterAuth, Drizzle ORM on PostgreSQL) and worker/ (Node.js, Fluent-FFmpeg, BullMQ, AWS SDK for Cloudflare R2). Presigned URLs keep raw video bytes off the API server while Redis/BullMQ queues isolate encoding failures and concurrency limits. A separate companion repo (video-streaming-ffmpeg) explores spawning ephemeral one-shot Docker FFmpeg containers against RustFS.",
+      "The repo splits into api/ (Bun, Hono, BetterAuth, Drizzle ORM on PostgreSQL) and worker/ (Node.js, Fluent-FFmpeg, BullMQ, AWS SDK for Cloudflare R2). Presigned URLs keep raw bytes off the API, and Redis/BullMQ isolates encoding retries and concurrency limits. A companion repo (video-streaming-ffmpeg) tries an alternative pattern spawning one-shot Docker FFmpeg containers against RustFS.",
     hardestEdgeCase:
-      "Coordinating upload webhooks, worker concurrency limits (WORKER_CONCURRENCY), and progress tracking between decoupled object storage, Redis queues, and PostgreSQL job rows without stalling the API.",
+      "Keeping upload webhooks, WORKER_CONCURRENCY limits, and progress updates consistent across object storage, Redis queues, and PostgreSQL job rows without stalling API responses.",
     stack: [
       "Bun",
       "Hono",
@@ -1497,29 +1468,27 @@ BETTER_AUTH_SECRET=generate_a_random_secret_string`,
       "Docker Compose",
     ],
     repoUrl: "https://github.com/shivamsinghAIMLops32/hls-ffmpeg",
-    sourceNote:
-      "Transparency note: Resume_Dec2026.pdf describes a Go channel-based worker pool version using MinIO. On public GitHub, the matching repos are hls-ffmpeg (Bun/Hono + Node.js/BullMQ/R2, diagrammed here) and video-streaming-ffmpeg (Bun/Hono + RustFS + ephemeral Docker FFmpeg container). No public Go HLS repo was found.",
     marginNotes: [
       {
         id: "hls-mn-1",
-        index: "04.a",
+        index: "1",
         anchor: "hls-pipeline",
-        title: "Language Delta",
-        body: "Public repo implements the API/worker in TypeScript (Bun + Node.js/BullMQ) rather than the Go channel pool described on the resume.",
+        title: "Split runtimes",
+        body: "API runs on Bun/Hono; encoding workers run on Node.js for Fluent-FFmpeg and AWS SDK stream compatibility.",
       },
       {
         id: "hls-mn-2",
-        index: "04.b",
+        index: "2",
         anchor: "hls-pipeline",
-        title: "Companion Repo",
-        body: "See video-streaming-ffmpeg for an alternate RustFS + one-shot Docker container transcoder.",
+        title: "Related repo",
+        body: "video-streaming-ffmpeg explores one-shot Docker FFmpeg containers against RustFS.",
         href: "https://github.com/shivamsinghAIMLops32/video-streaming-ffmpeg",
       },
     ],
     diagram: {
       id: "diagram-hls-pipeline",
-      title: "Fig. 04 — HLS Video Transcoding & Queue Topology (hls-ffmpeg)",
-      subtitle: "7 components · 8 orthogonal links · 3 traceable flows",
+      title: "HLS Pipeline — Upload, Queue & Transcoding",
+      subtitle: "7 components · 8 links · 3 flows",
       viewBox: { width: 920, height: 452 },
       nodes: [
         {
@@ -1531,10 +1500,10 @@ BETTER_AUTH_SECRET=generate_a_random_secret_string`,
           y: 78,
           width: 176,
           height: 64,
-          role: "Requests presigned upload URLs, sends raw video bytes straight to R2/S3, notifies the upload webhook, and polls job status for HLS playlist playback.",
-          tradeOff: "Requires two client round-trips (presign + direct PUT + webhook) instead of a single multipart POST, keeping multi-gigabyte video streams completely off the API server.",
+          role: "Requests presigned URLs, uploads raw video straight to R2/S3, notifies the webhook, and polls job progress for HLS playback.",
+          tradeOff: "Takes an extra presign + webhook step compared to a single multipart POST, keeping gigabyte-scale uploads completely off the API server.",
           snippet: {
-            filename: "README.md (API endpoints)",
+            filename: "api routes",
             language: "text",
             code: `POST /upload/presigned  # Get S3/R2 presigned URL
 POST /upload/webhook    # Notify system of new upload
@@ -1550,10 +1519,10 @@ GET  /jobs              # List status, progress, and URLs`,
           y: 78,
           width: 188,
           height: 64,
-          role: "Handles BetterAuth sessions, mints signed S3/R2 upload URLs, accepts upload webhooks, enqueues BullMQ jobs, and serves job status queries.",
-          tradeOff: "Keeps the control plane on lightweight Bun/Hono while pushing CPU-bound FFmpeg work to Node.js workers so API response latency stays flat under encoding load.",
+          role: "Handles BetterAuth sessions, signs S3/R2 upload URLs, receives upload webhooks, queues BullMQ jobs, and serves GET /jobs.",
+          tradeOff: "Stays lightweight on Bun/Hono while offloading CPU-heavy FFmpeg work to Node.js workers so API latency stays flat.",
           snippet: {
-            filename: "api/src (structure)",
+            filename: "api/src layout",
             language: "text",
             code: `api/src/index.ts      # /upload/presigned, /upload/webhook, /jobs
 api/src/auth.ts       # BetterAuth config
@@ -1570,10 +1539,10 @@ api/src/storage.ts    # Presigned R2/S3 URLs`,
           y: 78,
           width: 188,
           height: 64,
-          role: "Stores source uploaded videos and serves finalized adaptive bitrate HLS playlists, .ts segments, and generated thumbnails via public bucket URL.",
-          tradeOff: "Uses S3-compatible R2 object storage for direct uploads and CDN egress instead of local container volumes, allowing stateless horizontal worker scaling.",
+          role: "Holds raw MP4 uploads plus transcoded HLS playlists, .ts segments, and thumbnails served via public bucket URL.",
+          tradeOff: "Uses S3-compatible R2 instead of shared local volumes so workers remain stateless and horizontally scalable.",
           snippet: {
-            filename: "README.md (.env config)",
+            filename: ".env.example",
             language: "ini",
             code: `R2_ACCOUNT_ID=your_account_id
 R2_ACCESS_KEY_ID=your_access_key
@@ -1591,10 +1560,10 @@ R2_PUBLIC_URL=https://pub-xxx.r2.dev`,
           y: 222,
           width: 184,
           height: 64,
-          role: "Stores persistent transcoding job records, current status, progress percentages, auth state, and output HLS URLs queried by GET /jobs.",
-          tradeOff: "Tracks durable job state in PostgreSQL alongside BullMQ's transient Redis state so completed job metadata and user history remain queryable.",
+          role: "Persists auth records, transcoding job status, progress percentages, and final HLS URLs returned by GET /jobs.",
+          tradeOff: "Stores durable job rows in Postgres alongside transient BullMQ state in Redis so job history stays queryable.",
           snippet: {
-            filename: "README.md (.env config)",
+            filename: ".env.example",
             language: "ini",
             code: `DB_USER=postgres
 DB_PASSWORD=postgres
@@ -1611,13 +1580,12 @@ DATABASE_URL=postgresql://postgres:postgres@localhost:5432/video_saas`,
           y: 222,
           width: 188,
           height: 64,
-          role: "Buffers video transcoding jobs between the Bun/Hono webhook handler and scalable Node.js worker instances.",
-          tradeOff: "Adds a Redis queue dependency rather than spawning child FFmpeg processes inline, preventing OOM bursts when many videos finish uploading concurrently.",
+          role: "Decouples upload webhooks from Node.js worker instances and manages job queueing and retries.",
+          tradeOff: "Adds a Redis broker rather than spawning FFmpeg inside the API, avoiding OOM spikes during concurrent uploads.",
           snippet: {
-            filename: "README.md (.env config)",
+            filename: ".env.example",
             language: "ini",
-            code: `# --- Redis ---
-REDIS_HOST=localhost
+            code: `REDIS_HOST=localhost
 REDIS_PORT=6379`,
           },
         },
@@ -1630,10 +1598,10 @@ REDIS_PORT=6379`,
           y: 222,
           width: 188,
           height: 64,
-          role: "Consumes BullMQ tasks with configurable concurrency: downloads raw video from R2, transcodes HLS bitrates, captures thumbnails, and uploads outputs.",
-          tradeOff: "Runs the worker on Node.js (separate from Bun API) for mature Fluent-FFmpeg and AWS SDK stream compatibility at the cost of maintaining two JS runtimes.",
+          role: "Pulls BullMQ jobs up to WORKER_CONCURRENCY: downloads raw video from R2, transcodes HLS rungs, creates thumbnails, and uploads results.",
+          tradeOff: "Uses Node.js for the worker instead of Bun for smoother Fluent-FFmpeg and AWS SDK stream behavior, at the cost of two JS runtimes.",
           snippet: {
-            filename: "worker/src (structure)",
+            filename: "worker/src layout",
             language: "text",
             code: `worker/src/index.ts        # BullMQ listener & concurrency
 worker/src/processor.ts    # Download -> Transcode -> Thumbnail -> Upload
@@ -1650,14 +1618,14 @@ WORKER_CONCURRENCY=2`,
           y: 356,
           width: 332,
           height: 62,
-          role: "Adaptive bitrate output bundle consisting of master .m3u8 playlist, 1080p/720p/360p variant segments, and preview thumbnail uploaded back to R2.",
-          tradeOff: "Transcodes all three resolution rungs eagerly per upload rather than lazily on demand, trading higher compute per video for instant adaptive switching.",
+          role: "Master .m3u8 playlist, 1080p/720p/360p variant segments, and preview thumbnail uploaded back to R2.",
+          tradeOff: "Transcodes all three bitrates upfront per upload instead of lazily on play: higher compute upfront, instant adaptive switching for viewers.",
           snippet: {
-            filename: "README.md (features)",
+            filename: "hls profiles",
             language: "text",
             code: `Transcoding: HLS (.m3u8) multi-bitrate ladder
 Profiles:    1080p · 720p · 360p + thumbnail
-Tracking:    Real-time progress updates via /jobs`,
+Tracking:    Progress updates via GET /jobs`,
           },
         },
       ],
@@ -1766,22 +1734,22 @@ Tracking:    Real-time progress updates via /jobs`,
       flows: [
         {
           id: "hls-flow-upload",
-          label: "Direct Signed Upload",
-          summary: "Client requests a presigned URL from Hono, PUTs raw video straight into R2, then triggers /upload/webhook.",
+          label: "Signed Upload",
+          summary: "Client grabs a presigned URL from Hono, PUTs raw video straight to R2, then triggers /upload/webhook.",
           nodeIds: ["upload-client", "hono-api", "r2-storage", "postgres"],
           edgeIds: ["hls-e-client-api", "hls-e-client-r2", "hls-e-api-pg"],
         },
         {
           id: "hls-flow-transcode",
-          label: "Queue → FFmpeg Transcode",
-          summary: "Webhook enqueues onto Redis/BullMQ; Node.js workers pull raw MP4s, emit 1080p/720p/360p HLS + thumbnails, and upload to R2.",
+          label: "FFmpeg Worker",
+          summary: "BullMQ dispatches queued jobs to Node.js workers that emit 1080p/720p/360p HLS segments and thumbnails to R2.",
           nodeIds: ["hono-api", "bullmq-redis", "ffmpeg-worker", "r2-storage", "hls-variants", "postgres"],
           edgeIds: ["hls-e-api-queue", "hls-e-queue-worker", "hls-e-worker-r2", "hls-e-worker-hls", "hls-e-worker-pg"],
         },
         {
           id: "hls-flow-playback",
-          label: "Status Poll & Playback",
-          summary: "Client reads job status from PostgreSQL via GET /jobs and streams adaptive HLS playlists directly from R2.",
+          label: "Poll & Playback",
+          summary: "Client polls GET /jobs for status and streams adaptive HLS playlists directly from R2.",
           nodeIds: ["upload-client", "hono-api", "postgres", "r2-storage"],
           edgeIds: ["hls-e-client-api", "hls-e-api-pg", "hls-e-client-r2"],
         },
@@ -1794,10 +1762,10 @@ export const workshopProjects: WorkshopProject[] = [
   {
     id: "tele-bot",
     index: "01",
-    title: "Serverless Telegram Weather Bot",
+    title: "Telegram Weather Bot",
     repoName: "tele-bot",
     summary:
-      "Runs a dual-mode grammY + Hono weather bot on Bun supporting webhook or local polling, Open-Meteo multi-city inline disambiguation, and 100/day UTC rate limiting in Redis with automatic in-memory fallback.",
+      "Dual-mode grammY + Hono bot on Bun supporting webhooks or polling, Open-Meteo multi-city buttons, and 100/day UTC rate limiting in Redis with automatic in-memory fallback.",
     stack: ["Bun", "Hono", "TypeScript", "grammY", "Open-Meteo", "Redis"],
     category: "Bots",
     year: "2026",
@@ -1809,7 +1777,7 @@ export const workshopProjects: WorkshopProject[] = [
     title: "Mini-Redis Server (Rust)",
     repoName: "redis_server",
     summary:
-      "Multi-threaded TCP key-value store built from scratch in Rust with Arc<Mutex> shared maps, lazy-expiration SETEX TTLs, Pub/Sub dead-subscriber pruning via retain_mut, and a Tokio benchmark binary.",
+      "Multi-threaded TCP key-value store in Rust using Arc<Mutex> maps, lazy-expiration SETEX TTLs, Pub/Sub subscriber pruning via retain_mut, and a Tokio benchmark binary.",
     stack: ["Rust", "TCP", "Concurrency", "Pub/Sub", "Tokio"],
     category: "Systems",
     year: "2026",
@@ -1821,7 +1789,7 @@ export const workshopProjects: WorkshopProject[] = [
     title: "Redis KV Store (Go)",
     repoName: "redis_kvstore",
     summary:
-      "Implements a Redis-style key-value server directly on Go's net package with decoupled network handler, in-memory storage engine interface, and storage unit tests.",
+      "Redis-style key-value server built directly on Go's net package with a clean network handler, in-memory storage interface, and unit tests.",
     stack: ["Go", "net/TCP", "In-Memory Engine"],
     category: "Systems",
     year: "2026",
@@ -1833,7 +1801,7 @@ export const workshopProjects: WorkshopProject[] = [
     title: "Destructo Notes",
     repoName: "destructo-notes",
     summary:
-      "Go API for encrypted self-destructing notes pairing AES encryption (internal/crypto/aes.go) with Redis-backed storage behind Caddy and Docker Compose.",
+      "Go API for encrypted self-destructing notes combining AES encryption with Redis storage behind Caddy and Docker Compose.",
     stack: ["Go", "AES Crypto", "Redis", "Caddy", "Docker"],
     category: "Backend",
     year: "2026",
@@ -1845,7 +1813,7 @@ export const workshopProjects: WorkshopProject[] = [
     title: "Hono Semantic Search",
     repoName: "hono-semantic-search",
     summary:
-      "Zero-API-cost vector search service pairing Bun, Hono, Drizzle ORM, and PostgreSQL pgvector with local LM Studio embedding generation (nomic-embed-text-v1.5).",
+      "Zero-API-cost vector search service built with Bun, Hono, Drizzle ORM, pgvector, and local LM Studio embeddings (nomic-embed-text-v1.5).",
     stack: ["Bun", "Hono", "Drizzle ORM", "pgvector", "LM Studio"],
     category: "AI / Search",
     year: "2026",
@@ -1857,7 +1825,7 @@ export const workshopProjects: WorkshopProject[] = [
     title: "Rust Module Cleaner",
     repoName: "rust_module_cleaner",
     summary:
-      "Safe-by-default Rust CLI that scans directories (skipping .git and nested node_modules) and flags dormant node_modules whose sibling package.json exceeds a 40-day age threshold; requires --force to delete.",
+      "Dry-run-by-default Rust CLI that walks project folders, skips .git and nested node_modules, and flags directories whose package.json hasn't changed in over 40 days.",
     stack: ["Rust", "CLI", "Filesystem"],
     category: "CLI",
     year: "2026",
@@ -1866,15 +1834,14 @@ export const workshopProjects: WorkshopProject[] = [
   {
     id: "stranger-connect",
     index: "07",
-    title: "StrangerConnect (DevConnect Pairing)",
+    title: "StrangerConnect",
     repoName: "omegle-cloning",
     summary:
-      "Anonymous WebRTC video and Socket.IO text chat platform built with Next.js, custom server.ts, Redis LPUSH/RPOP interest queues, Prisma/PostgreSQL moderation, SHA-256 IP hashing, and Docker/Caddy.",
+      "Real-time WebRTC video and Socket.IO text chat platform built with Next.js, custom server.ts, Redis LPUSH/RPOP interest queues, Prisma moderation, SHA-256 IP hashing, and Docker/Caddy.",
     stack: ["Next.js", "Socket.IO", "WebRTC", "Redis", "Prisma", "Docker"],
     category: "Real-Time",
     year: "2025",
     repoUrl: "https://github.com/shivamsinghAIMLops32/omegle-cloning",
-    note: "Closely mirrors the resume's DevConnect entry; public repo documents Redis LPUSH/RPOP tag queues and does not document the Bloom filter listed on the resume.",
   },
   {
     id: "collab-draw",
@@ -1889,56 +1856,3 @@ export const workshopProjects: WorkshopProject[] = [
     repoUrl: "https://github.com/shivamsinghAIMLops32/collab-draw",
   },
 ];
-
-export const curationNotes: CurationNotes = {
-  totalPublicRepos: 114,
-  inspectedAt: "Dec 2026",
-  skipped: [
-    {
-      reason: "Forks without verified original commits",
-      examples: ["kana-dojo", "Hacktoberfest", "pattern-craft", "devdocs", "ratecompany"],
-    },
-    {
-      reason: "Empty or zero-content placeholders",
-      examples: ["cProgramming", "image_Processing", "go_dsa", "pdf-parser", "3DPortfolio", "awwardWebsite"],
-    },
-    {
-      reason: "Learning drills, chapter exercises, and DSA archives",
-      examples: [
-        "go_system_engg",
-        "go_unix_cmds",
-        "unix_os",
-        "go_all",
-        "DSA_PRACTISE",
-        "java_leetcode",
-        "rust_basics",
-        "rust_advance",
-        "rust_guess_game",
-        "golang_basics",
-        "typescript_basics",
-        "advanceNodejs",
-      ],
-    },
-    {
-      reason: "Tutorial clones, starter apps, and single-purpose UI/practice repos",
-      examples: [
-        "traininfo",
-        "react-todo-app",
-        "react-counter_app",
-        "stopwatch",
-        "gifMania",
-        "reactScrimba",
-        "CSS_PROJECTS",
-        "HTML_JSpractise",
-        "nextjsSample",
-        "draw-app",
-        "draw-sync-app",
-      ],
-    },
-  ],
-  resumeGaps: [
-    "Video Processing & HLS Pipeline: Resume_Dec2026.pdf describes a Go channel-based worker pool with MinIO. No public Go HLS repo exists; hls-ffmpeg (Bun/Hono + Node.js/BullMQ/R2) is featured with explicit disclosure, and video-streaming-ffmpeg (Bun/Hono + RustFS + Docker transcoder) is a companion public repo.",
-    "DevConnect: Resume_Dec2026.pdf cites Redis Pub/Sub matchmaking and a Bloom filter. The closest public repo (omegle-cloning / StrangerConnect) documents Redis LPUSH/RPOP interest queues, Socket.IO signaling, WebRTC, and Prisma moderation without a Bloom filter.",
-    "Social URLs: Resume_Dec2026.pdf includes email and link labels ('GitHub', 'Portfolio') without printed LinkedIn/X URLs; only verified GitHub, email, and local PDF paths are included.",
-  ],
-};

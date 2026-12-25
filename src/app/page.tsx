@@ -13,9 +13,9 @@ export const metadata: Metadata = {
 };
 
 const navItems: NavItem[] = [
-  { id: "ledger", label: "Ledger", index: "01" },
-  { id: "projects", label: "Systems", index: "02" },
-  { id: "workshop", label: "Workshop", index: "03" },
+  { id: "ledger", label: "Background", index: "01" },
+  { id: "projects", label: "Projects", index: "02" },
+  { id: "workshop", label: "More Work", index: "03" },
   { id: "contact", label: "Contact", index: "04" },
 ];
 
@@ -24,7 +24,6 @@ export default function HomePage() {
     <EditorialShell
       wordmark={profile.name}
       monogram={profile.monogram}
-      eyebrow={siteMeta.edition}
       navItems={navItems}
       email={profile.email}
     >

@@ -411,7 +411,7 @@ export function ArchitectureSchematic({
         {/* Drafting Legend */}
         <div
           className="flex flex-wrap items-center gap-x-4 gap-y-1 font-mono text-[10px] uppercase tracking-[0.06em] text-ink-muted"
-          aria-label="Schematic legend"
+          aria-label="Diagram legend"
         >
           <span className="inline-flex items-center gap-1.5">
             <svg width="18" height="8" viewBox="0 0 18 8" aria-hidden="true">
@@ -458,14 +458,14 @@ export function ArchitectureSchematic({
       <div className="border-b border-border bg-bg">
         <div
           role="group"
-          aria-label="Trace execution flow"
+          aria-label="Filter by request flow"
           className="flex flex-wrap items-center gap-x-1 border-b border-border px-2 sm:px-3"
         >
           <span className="px-2 py-2.5 font-mono text-[10px] uppercase tracking-[0.08em] text-ink-muted">
             Flow
           </span>
           {[
-            { id: "all", label: "All Paths" },
+            { id: "all", label: "All" },
             ...diagram.flows.map((f, i) => ({
               id: f.id,
               label: `${String(i + 1).padStart(2, "0")} · ${f.label}`,
@@ -508,13 +508,13 @@ export function ArchitectureSchematic({
             >
               {activeFlow ? (
                 <>
-                  <span className="mr-2 font-medium text-accent">
-                    TRACE [{activeFlow.nodeIds.length} nodes · {activeFlow.edgeIds.length} links]
+                  <span className="mr-2 font-medium tabular-nums text-accent">
+                    {activeFlow.nodeIds.length} nodes · {activeFlow.edgeIds.length} links
                   </span>
                   <span className="text-ink">{activeFlow.summary}</span>
                 </>
               ) : (
-                "Select a flow to trace an execution path, or click / focus any component to inspect its role, trade-off, and grounded snippet."
+                "Pick a flow to trace a request path, or click any node to see its role, trade-off, and code."
               )}
             </motion.p>
           </AnimatePresence>
@@ -529,7 +529,7 @@ export function ArchitectureSchematic({
             aria-hidden="true"
             className="flex items-center justify-between border-b border-border bg-surface px-4 py-1.5 font-mono text-[10px] uppercase tracking-[0.08em] text-ink-muted md:hidden"
           >
-            <span>Schematic Canvas</span>
+            <span>Diagram</span>
             <span className="font-medium text-ink">
               SCROLL <span className="text-accent">↔</span>
             </span>
@@ -541,7 +541,7 @@ export function ArchitectureSchematic({
               preserveAspectRatio="xMidYMid meet"
               className="block h-auto w-full min-w-[720px] select-none md:min-w-0"
               role="region"
-              aria-label={`${diagram.title} interactive node-and-edge schematic`}
+              aria-label={`${diagram.title} interactive architecture diagram`}
             >
               <defs>
                 {/* Faint archival drafting dot grid */}
@@ -754,7 +754,7 @@ export function ArchitectureSchematic({
                       role="button"
                       tabIndex={0}
                       aria-pressed={isSelected}
-                      aria-label={`${node.label}${node.sublabel ? `, ${node.sublabel}` : ""} (${KIND_META[node.kind].tag}). ${isSelected ? "Selected." : "Press Enter to inspect."}`}
+                      aria-label={`${node.label}${node.sublabel ? `, ${node.sublabel}` : ""} (${KIND_META[node.kind].tag}). ${isSelected ? "Selected." : "Press Enter to select."}`}
                       onClick={() => handleSelectNode(node.id)}
                       onKeyDown={(e) => handleNodeKeyDown(e, node.id, index)}
                       style={{ opacity }}
@@ -917,24 +917,21 @@ export function ArchitectureSchematic({
             </svg>
           </div>
 
-          {/* Subtle Schematic Footer Hint */}
+          {/* Subtle Diagram Footer Hint */}
           <div className="flex flex-wrap items-center justify-between gap-2 border-t border-border px-4 py-2 font-mono text-[10px] text-ink-muted">
-            <span>Click a component or press Tab / Arrow keys to step through nodes.</span>
-            <span className="tabular-nums">
-              VIEWBOX {diagram.viewBox.width} × {diagram.viewBox.height}
-            </span>
+            <span>Click a node or use Arrow keys to step through.</span>
           </div>
         </div>
 
-        {/* Hairline Inspector Panel */}
+        {/* Hairline Detail Panel */}
         <aside
-          aria-label="Component Inspector"
+          aria-label="Node details"
           className="flex min-w-0 flex-col border-t border-border bg-surface xl:border-t-0 xl:border-l"
         >
-          {/* Inspector Header Strip */}
+          {/* Detail Header Strip */}
           <div className="flex items-center justify-between border-b border-border px-4 py-2.5">
             <span className="font-mono text-[10px] font-medium uppercase tracking-[0.08em] text-ink-muted">
-              Inspector · Node{" "}
+              Node{" "}
               <span className="tabular-nums text-accent">
                 {String((selectedNodeIndex >= 0 ? selectedNodeIndex : 0) + 1).padStart(2, "0")}
               </span>
@@ -947,7 +944,7 @@ export function ArchitectureSchematic({
               <button
                 type="button"
                 onClick={() => handleStepNode(-1)}
-                aria-label="Previous component"
+                aria-label="Previous node"
                 className="inline-flex h-6 w-6 cursor-pointer items-center justify-center border border-border bg-bg font-mono text-[11px] text-ink transition-colors hover:border-accent hover:text-accent"
               >
                 ←
@@ -955,7 +952,7 @@ export function ArchitectureSchematic({
               <button
                 type="button"
                 onClick={() => handleStepNode(1)}
-                aria-label="Next component"
+                aria-label="Next node"
                 className="inline-flex h-6 w-6 cursor-pointer items-center justify-center border border-border bg-bg font-mono text-[11px] text-ink transition-colors hover:border-accent hover:text-accent"
               >
                 →
@@ -1017,34 +1014,34 @@ export function ArchitectureSchematic({
                   )}
                 </div>
 
-                {/* 01 · Component Role */}
+                {/* 01 · What it does */}
                 <div className="px-4 py-3.5">
                   <div className="font-mono text-[10px] font-medium uppercase tracking-[0.08em] text-ink-muted">
                     <span className="mr-1.5 tabular-nums text-accent">01</span>
-                    Component Role
+                    What it does
                   </div>
                   <p className="mt-1.5 text-[13px] leading-relaxed text-ink">
                     {selectedNode.role}
                   </p>
                 </div>
 
-                {/* 02 · Engineering Trade-off */}
+                {/* 02 · Trade-off */}
                 <div className="px-4 py-3.5">
                   <div className="font-mono text-[10px] font-medium uppercase tracking-[0.08em] text-ink-muted">
                     <span className="mr-1.5 tabular-nums text-accent">02</span>
-                    Engineering Trade-off
+                    Trade-off
                   </div>
                   <p className="mt-1.5 border-l-2 border-accent pl-3 text-[13px] leading-relaxed text-ink">
                     {selectedNode.tradeOff}
                   </p>
                 </div>
 
-                {/* 03 · Grounded Snippet */}
+                {/* 03 · Code / Config */}
                 <div className="flex flex-1 flex-col px-4 py-3.5">
                   <div className="flex items-center justify-between gap-2">
                     <span className="font-mono text-[10px] font-medium uppercase tracking-[0.08em] text-ink-muted">
                       <span className="mr-1.5 tabular-nums text-accent">03</span>
-                      Grounded Snippet
+                      Code / Config
                     </span>
                     <button
                       type="button"
@@ -1073,7 +1070,7 @@ export function ArchitectureSchematic({
             </AnimatePresence>
           ) : (
             <div className="px-4 py-8 font-mono text-[11px] text-ink-muted">
-              No components defined for this schematic.
+              No nodes in this diagram.
             </div>
           )}
         </aside>

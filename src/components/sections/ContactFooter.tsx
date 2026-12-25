@@ -34,7 +34,7 @@ export function ContactFooter() {
             />
           </div>
           <h2 className="font-display text-2xl sm:text-[28px] font-normal tracking-[-0.015em] text-[var(--ink)]">
-            Contact &amp; Colophon
+            Contact
           </h2>
           <p className="font-mono text-[11px] text-[var(--ink-muted)]">
             {profile.location}
@@ -43,10 +43,12 @@ export function ContactFooter() {
 
         {/* Center Direct Actions */}
         <div className="lg:col-span-6 space-y-6 min-w-0">
+          <p className="max-w-[52ch] text-[15px] leading-[1.6] text-[var(--ink)]/90">
+            Open to full-time Full-Stack and AI engineering roles. Reach out
+            directly by email and I will get back to you quickly.
+          </p>
+
           <div className="space-y-2">
-            <p className="font-mono text-[10.5px] uppercase tracking-[0.12em] text-[var(--ink-muted)]">
-              Direct Mail
-            </p>
             <div className="flex flex-wrap items-center gap-3">
               <a
                 href={`mailto:${profile.email}`}
@@ -84,7 +86,7 @@ export function ContactFooter() {
               download
               className="monograph-link inline-flex items-center gap-1.5 font-mono text-[11px] uppercase tracking-[0.09em] text-[var(--ink)]"
             >
-              <span>Download Resume PDF</span>
+              <span>Download Resume</span>
               <span aria-hidden="true" className="text-[var(--accent)]">
                 ↓
               </span>
@@ -104,11 +106,11 @@ export function ContactFooter() {
           </div>
         </div>
 
-        {/* Right Links & Colophon */}
+        {/* Right Links & Footer Meta */}
         <div className="lg:col-span-3 flex flex-col justify-between gap-6 border-t border-[var(--border)] pt-5 lg:border-t-0 lg:border-l lg:pl-6 lg:pt-0">
           <div className="space-y-2.5">
             <p className="font-mono text-[10px] uppercase tracking-[0.12em] text-[var(--ink-muted)]">
-              Verified Index
+              Links
             </p>
             <ul className="space-y-2">
               {profile.socialLinks.map((link) => {
@@ -137,15 +139,16 @@ export function ContactFooter() {
 
           <div className="space-y-1.5 font-mono text-[10px] text-[var(--ink-muted)]">
             <p className="tabular-nums">
-              © 2026 {siteMeta.copyright} · {siteMeta.edition}
+              © 2026 {siteMeta.copyright} · {profile.location}
             </p>
             <button
               type="button"
               onClick={toggleShortcuts}
               className="inline-flex items-center gap-1.5 text-[var(--ink-muted)] hover:text-[var(--accent)] transition-colors cursor-pointer"
             >
-              <span className="tracking-[0.06em]">J/K · B · X · C · ?</span>
-              <span className="underline underline-offset-2">Shortcuts</span>
+              <span className="tracking-[0.06em]">
+                Shortcuts: J/K · B · X · C · ?
+              </span>
             </button>
           </div>
         </div>

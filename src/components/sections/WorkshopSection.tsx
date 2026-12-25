@@ -3,7 +3,6 @@
 import React, { useMemo, useState } from "react";
 import { AnimatePresence, motion } from "framer-motion";
 import {
-  curationNotes,
   marginNotes,
   type WorkshopCategory,
   workshopProjects,
@@ -46,11 +45,11 @@ export function WorkshopSection() {
     <SectionRule
       id="workshop"
       index="03"
-      title="Workshop & Foundations"
+      title="More Work"
       subtitle={
         isExpanded
-          ? "Compact, self-contained builds exploring TCP servers, CRDTs, encrypted APIs, CLI safety, and local embeddings."
-          : `${workshopProjects.length} additional engineering builds held in compact index view.`
+          ? "Smaller, self-contained builds exploring TCP servers, CRDTs, encrypted APIs, CLI tooling, and local search."
+          : `${workshopProjects.length} smaller builds and experiments.`
       }
       dataSection="workshop"
       dataBlueprint="workshop-ledger"
@@ -101,15 +100,14 @@ export function WorkshopSection() {
                   {String(workshopProjects.length).padStart(2, "0")}
                 </span>
                 <span className="font-display text-[19px] text-[var(--ink)]">
-                  Workshop &amp; Foundations
+                  More Builds &amp; Experiments
                 </span>
                 <span className="font-mono text-[11px] text-[var(--ink-muted)]">
-                  — {workshopProjects.length} additional engineering builds (
-                  {categories.slice(1).join(", ")})
+                  ({categories.slice(1).join(", ")})
                 </span>
               </div>
               <span className="inline-flex shrink-0 items-center gap-1.5 font-mono text-[11px] uppercase tracking-[0.09em] text-[var(--ink)] transition-colors group-hover:text-[var(--accent)]">
-                <span>[Expand]</span>
+                <span>Expand</span>
                 <span aria-hidden="true">→</span>
               </span>
             </button>
@@ -123,12 +121,16 @@ export function WorkshopSection() {
             transition={DETENT_TRANSITION}
             className="space-y-6"
           >
-            {/* Filter bar + margin note alignment */}
+            {/* Filter bar + margin notes */}
             <div className="grid grid-cols-1 gap-6 lg:grid-cols-12 lg:gap-x-8 items-start">
-              <div className="lg:col-span-9 min-w-0">
+              <div
+                className={`${
+                  workshopMarginNotes.length > 0 ? "lg:col-span-9" : "lg:col-span-12"
+                } min-w-0`}
+              >
                 <div
                   role="tablist"
-                  aria-label="Filter workshop projects by category"
+                  aria-label="Filter projects by category"
                   className="flex flex-wrap items-center gap-1.5 border-b border-[var(--border)] pb-3"
                 >
                   {categories.map((category) => {
@@ -175,10 +177,10 @@ export function WorkshopSection() {
                 >
                   <span className="col-span-1">Idx</span>
                   <span className="col-span-3">Project</span>
-                  <span className="col-span-4">What It Builds / Explores</span>
+                  <span className="col-span-4">Overview</span>
                   <span className="col-span-2">Stack</span>
                   <span className="col-span-1">Year</span>
-                  <span className="col-span-1 text-right">Repo</span>
+                  <span className="col-span-1 text-right">Code</span>
                 </div>
 
                 {/* Rows */}
@@ -202,19 +204,14 @@ export function WorkshopSection() {
                           {project.title}
                         </h3>
                         <p className="font-mono text-[10px] uppercase tracking-[0.09em] text-[var(--ink-muted)]">
-                          {project.category} · {project.repoName}
+                          {project.category}
                         </p>
                       </div>
 
-                      <div className="md:col-span-4 min-w-0 space-y-1.5">
+                      <div className="md:col-span-4 min-w-0">
                         <p className="text-[13px] leading-[1.58] text-[var(--ink)]/88">
                           {project.summary}
                         </p>
-                        {project.note ? (
-                          <p className="border-l border-[var(--accent)]/60 pl-2.5 font-mono text-[10.5px] leading-relaxed text-[var(--ink-muted)]">
-                            {project.note}
-                          </p>
-                        ) : null}
                       </div>
 
                       <div className="md:col-span-2 min-w-0">
@@ -234,10 +231,10 @@ export function WorkshopSection() {
                           href={project.repoUrl}
                           target="_blank"
                           rel="noopener noreferrer"
-                          aria-label={`Open ${project.title} repository on GitHub`}
+                          aria-label={`Open ${project.title} on GitHub`}
                           className="monograph-link inline-flex items-center gap-1 font-mono text-[11px] uppercase tracking-[0.06em] text-[var(--ink)] whitespace-nowrap"
                         >
-                          <span>Src</span>
+                          <span>GitHub</span>
                           <span aria-hidden="true" className="text-[var(--accent)]">
                             ↗
                           </span>
@@ -258,60 +255,23 @@ export function WorkshopSection() {
                     </article>
                   ))}
                 </div>
-
-                {/* Curation Audit Disclosure */}
-                <details className="mt-6 border border-[var(--border)] bg-[var(--surface)]/50">
-                  <summary className="flex cursor-pointer list-none items-center justify-between gap-3 px-4 py-3 font-mono text-[10.5px] uppercase tracking-[0.1em] text-[var(--ink-muted)] hover:text-[var(--ink)]">
-                    <span className="tabular-nums">
-                      Curation Log — {curationNotes.totalPublicRepos} public repos audited ({curationNotes.inspectedAt})
-                    </span>
-                    <span className="text-[var(--accent)]">[Toggle]</span>
-                  </summary>
-                  <div className="space-y-4 border-t border-[var(--border)] px-4 py-4 text-[12.5px] leading-relaxed text-[var(--ink-muted)]">
-                    <div className="space-y-2">
-                      <p className="font-mono text-[10px] uppercase tracking-[0.1em] text-[var(--ink)]">
-                        Excluded Categories
-                      </p>
-                      <ul className="space-y-1.5">
-                        {curationNotes.skipped.map((group) => (
-                          <li key={group.reason}>
-                            <strong className="font-medium text-[var(--ink)]">
-                              {group.reason}:
-                            </strong>{" "}
-                            <span className="font-mono text-[11px]">
-                              {group.examples.join(", ")}
-                            </span>
-                          </li>
-                        ))}
-                      </ul>
-                    </div>
-                    <div className="space-y-2 border-t border-[var(--border)] pt-3">
-                      <p className="font-mono text-[10px] uppercase tracking-[0.1em] text-[var(--ink)]">
-                        Resume ↔ Public Repo Notes
-                      </p>
-                      <ul className="space-y-1.5">
-                        {curationNotes.resumeGaps.map((gap) => (
-                          <li key={gap}>{gap}</li>
-                        ))}
-                      </ul>
-                    </div>
-                  </div>
-                </details>
               </div>
 
               {/* Margin Notes Rail (3 cols) */}
-              <div className="lg:col-span-3 space-y-4">
-                {workshopMarginNotes.map((note) => (
-                  <MarginNote
-                    key={note.id}
-                    id={note.id}
-                    index={note.index}
-                    label={note.title}
-                  >
-                    <p>{note.body}</p>
-                  </MarginNote>
-                ))}
-              </div>
+              {workshopMarginNotes.length > 0 ? (
+                <div className="lg:col-span-3 space-y-4">
+                  {workshopMarginNotes.map((note) => (
+                    <MarginNote
+                      key={note.id}
+                      id={note.id}
+                      index={note.index}
+                      label={note.title}
+                    >
+                      <p>{note.body}</p>
+                    </MarginNote>
+                  ))}
+                </div>
+              ) : null}
             </div>
           </motion.div>
         )}

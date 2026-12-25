@@ -26,9 +26,9 @@ const jetbrainsMono = JetBrains_Mono({
 });
 
 export const metadata: Metadata = {
-  title: "Engineering Monograph — Systems & ML Portfolio",
+  title: "Portfolio — Software & AI Systems",
   description:
-    "A technical portfolio formatted as a Swiss engineering monograph, with interactive system schematics, architectural trade-offs, and grounded source excerpts.",
+    "Selected software, backend, and AI engineering projects with interactive architecture diagrams.",
 };
 
 const themeInitScript = `
